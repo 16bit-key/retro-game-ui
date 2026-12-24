@@ -1,0 +1,73 @@
+.rgu-confirm-edit {
+  position: relative;
+  display: inline-block;
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+}
+
+.rgu-confirm-edit__trigger {
+  margin: 0;
+  padding: 0 var(--rgu-space-1);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  border: var(--rgu-border-inner-width) dotted var(--rgu-color-text-muted);
+  border-radius: var(--rgu-radius);
+  cursor: text;
+}
+
+.rgu-confirm-edit__trigger:hover:not(:disabled) {
+  background: var(--rgu-color-bg-alt);
+}
+
+.rgu-confirm-edit__trigger:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}
+
+.rgu-confirm-edit__trigger:disabled {
+  color: var(--rgu-color-disabled-text);
+  border-color: transparent;
+  cursor: not-allowed;
+}
+
+/* The popup is a thick border + double border like Window, overlaid below the trigger */
+.rgu-confirm-edit__pop {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: var(--rgu-space-2);
+  box-sizing: border-box;
+  margin-top: var(--rgu-space-1);
+  padding: var(--rgu-space-2);
+  background: var(--rgu-color-popup-bg);
+  background-image: var(--rgu-surface-image);
+  border: var(--rgu-border-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+  box-shadow:
+    inset 0 0 0 var(--rgu-border-inner-gap) var(--rgu-color-bg),
+    inset 0 0 0 calc(var(--rgu-border-inner-gap) + var(--rgu-border-inner-width)) var(--rgu-border-inner-color),
+    var(--rgu-shadow);
+}
+
+.rgu-confirm-edit__field {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--rgu-space-1) var(--rgu-space-2);
+  background: var(--rgu-color-bg);
+  color: var(--rgu-color-text);
+  font: inherit;
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+}
+
+.rgu-confirm-edit__field:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}

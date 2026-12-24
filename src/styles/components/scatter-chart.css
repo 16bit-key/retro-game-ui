@@ -1,0 +1,72 @@
+/* The size can be overridden with width / height (or className). Series colors use the existing semantic colors in order, and are also told apart by marker shape */
+.rgu-scatter {
+  display: block;
+  width: calc(var(--rgu-space-3) * 20);
+  max-width: 100%;
+  height: auto;
+  font-family: var(--rgu-font-family);
+  color: var(--rgu-color-text);
+}
+
+.rgu-scatter__plot {
+  fill: var(--rgu-color-bg);
+  stroke: var(--rgu-border-color);
+  stroke-width: var(--rgu-border-inner-width);
+  vector-effect: non-scaling-stroke;
+}
+
+.rgu-scatter__grid {
+  stroke: var(--rgu-color-disabled-bg);
+  stroke-width: var(--rgu-border-inner-width);
+  vector-effect: non-scaling-stroke;
+}
+
+.rgu-scatter__tick,
+.rgu-scatter__axis-label {
+  fill: var(--rgu-color-text-muted);
+  font-size: calc(var(--rgu-font-size) * 0.5);
+}
+
+.rgu-scatter__axis-label {
+  fill: var(--rgu-color-text);
+}
+
+.rgu-scatter__point {
+  --rgu-scatter-color: var(--rgu-color-accent);
+  fill: var(--rgu-scatter-color);
+  stroke: var(--rgu-color-bg);
+  stroke-width: var(--rgu-border-inner-width);
+  cursor: pointer;
+  outline: none;
+}
+
+.rgu-scatter__point > * {
+  vector-effect: non-scaling-stroke;
+}
+
+.rgu-scatter__point--s2 {
+  --rgu-scatter-color: var(--rgu-color-success);
+}
+
+.rgu-scatter__point--s3 {
+  --rgu-scatter-color: var(--rgu-color-warning);
+}
+
+.rgu-scatter__point--s4 {
+  --rgu-scatter-color: var(--rgu-color-danger);
+}
+
+.rgu-scatter__point:hover,
+.rgu-scatter__point--selected {
+  stroke: var(--rgu-border-color);
+}
+
+.rgu-scatter__point:focus-visible {
+  stroke: var(--rgu-border-color);
+  stroke-width: var(--rgu-border-width);
+}
+
+.rgu-scatter--disabled .rgu-scatter__point {
+  fill: var(--rgu-color-disabled-text);
+  cursor: not-allowed;
+}

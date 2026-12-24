@@ -1,0 +1,94 @@
+/* Code block with the same double border as the thick-border window. Coloring uses only the existing semantic color tokens and changes per theme. */
+.rgu-code-highlight {
+  position: relative;
+  box-sizing: border-box;
+  min-width: 0;
+  background: var(--rgu-color-bg-alt);
+  background-image: var(--rgu-surface-image);
+  color: var(--rgu-color-text);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  border: var(--rgu-border-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+  box-shadow:
+    inset 0 0 0 var(--rgu-border-inner-gap) var(--rgu-color-bg-alt),
+    inset 0 0 0 calc(var(--rgu-border-inner-gap) + var(--rgu-border-inner-width)) var(--rgu-border-inner-color);
+}
+
+.rgu-code-highlight__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--rgu-space-2);
+  padding: var(--rgu-space-1) var(--rgu-space-3);
+  border-bottom: var(--rgu-border-inner-width) solid var(--rgu-border-inner-color);
+}
+
+.rgu-code-highlight__title {
+  color: var(--rgu-color-accent);
+}
+
+.rgu-code-highlight__copy {
+  margin-left: auto;
+  padding: 0 var(--rgu-space-2);
+  background: var(--rgu-color-bg);
+  color: var(--rgu-color-text);
+  font: inherit;
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-inner-color);
+  border-radius: var(--rgu-radius);
+  cursor: pointer;
+}
+
+.rgu-code-highlight__copy:hover {
+  color: var(--rgu-color-accent);
+}
+
+.rgu-code-highlight__copy:focus-visible,
+.rgu-code-highlight__pre:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 var(--rgu-border-inner-width) var(--rgu-color-accent);
+}
+
+.rgu-code-highlight__pre {
+  margin: 0;
+  padding: var(--rgu-space-3);
+  overflow: auto;
+  font: inherit;
+  scrollbar-color: var(--rgu-scroll-thumb) var(--rgu-scroll-track);
+}
+
+.rgu-code-highlight__line {
+  display: block;
+  white-space: pre;
+}
+
+.rgu-code-highlight__no {
+  display: inline-block;
+  min-width: 3ch;
+  margin-right: var(--rgu-space-3);
+  text-align: right;
+  color: var(--rgu-color-text-muted);
+  user-select: none;
+}
+
+.rgu-code-highlight__token--keyword {
+  color: var(--rgu-color-accent);
+}
+
+.rgu-code-highlight__token--string {
+  color: var(--rgu-color-success);
+}
+
+.rgu-code-highlight__token--number {
+  color: var(--rgu-color-warning);
+}
+
+.rgu-code-highlight__token--comment {
+  color: var(--rgu-color-text-muted);
+}
+
+.rgu-code-highlight__token--punctuation {
+  color: var(--rgu-color-danger);
+}

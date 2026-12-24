@@ -1,0 +1,24 @@
+/* Load order: @after select.css (load after it to keep the priority of rules that may overlap on the same element) */
+/* The label, number field and error use the Input style (input.css), and the country/region select uses the Select style (select.css). This file only handles the arrangement. */
+.rgu-phone-input__row {
+  display: flex;
+  align-items: stretch;
+  gap: var(--rgu-space-2);
+}
+
+.rgu-phone-input__country {
+  flex: none;
+  max-width: 50%;
+}
+
+.rgu-phone-input__prefix {
+  display: flex;
+  flex: none;
+  align-items: center;
+  color: var(--rgu-color-text-muted);
+}
+
+.rgu-phone-input__number {
+  flex: 1;
+  min-width: 0;
+}

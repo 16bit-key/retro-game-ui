@@ -1,0 +1,133 @@
+/* Chat start screen. A greeting and rows introducing features are laid out in a frame with a thick border + inner line. Selectable rows use the same cursor symbol as Menu. */
+.rgu-welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--rgu-space-2);
+  box-sizing: border-box;
+  padding: var(--rgu-space-3);
+  background: var(--rgu-color-bg);
+  background-image: var(--rgu-surface-image);
+  color: var(--rgu-color-text);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  text-align: center;
+  border: var(--rgu-border-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+  box-shadow: var(--rgu-shadow);
+}
+
+.rgu-welcome__icon {
+  color: var(--rgu-color-accent);
+  font-size: calc(var(--rgu-font-size) * 3);
+  line-height: 1;
+}
+
+.rgu-welcome__title {
+  margin: 0;
+  color: var(--rgu-color-accent);
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.rgu-welcome__description {
+  margin: 0;
+  color: var(--rgu-color-text-muted);
+}
+
+.rgu-welcome__items {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: var(--rgu-space-1);
+  margin: var(--rgu-space-2) 0 0;
+  padding: var(--rgu-space-1) 0;
+  list-style: none;
+  text-align: left;
+  border-top: var(--rgu-border-inner-width) solid var(--rgu-border-inner-color);
+  border-bottom: var(--rgu-border-inner-width) solid var(--rgu-border-inner-color);
+}
+
+.rgu-welcome__item-button,
+.rgu-welcome__item-static {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--rgu-space-2);
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--rgu-space-1) var(--rgu-space-3) var(--rgu-space-1) calc(var(--rgu-space-3) + var(--rgu-space-2));
+  background: transparent;
+  border: 0;
+  color: var(--rgu-color-text);
+  font: inherit;
+  text-align: left;
+}
+
+.rgu-welcome__item-button {
+  cursor: pointer;
+}
+
+.rgu-welcome__item-button::before {
+  content: var(--rgu-cursor-content);
+  position: absolute;
+  left: var(--rgu-space-1);
+  top: var(--rgu-space-1);
+  color: var(--rgu-cursor-color);
+  visibility: hidden;
+}
+
+.rgu-welcome__item-button:hover:not(:disabled) {
+  background: var(--rgu-color-bg-alt);
+}
+
+.rgu-welcome__item-button:hover:not(:disabled)::before,
+.rgu-welcome__item-button:focus-visible::before {
+  visibility: visible;
+}
+
+.rgu-welcome__item-button:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: calc(var(--rgu-border-inner-gap) * -1);
+}
+
+.rgu-welcome__item-icon {
+  flex: none;
+  color: var(--rgu-color-accent);
+}
+
+.rgu-welcome__item-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.rgu-welcome__item-description {
+  color: var(--rgu-color-text-muted);
+}
+
+.rgu-welcome__item-button:disabled,
+.rgu-welcome__item-static[aria-disabled='true'] {
+  color: var(--rgu-color-disabled-text);
+}
+
+.rgu-welcome__item-button:disabled {
+  cursor: not-allowed;
+}
+
+.rgu-welcome__item-button:disabled .rgu-welcome__item-icon,
+.rgu-welcome__item-button:disabled .rgu-welcome__item-description,
+.rgu-welcome__item-static[aria-disabled='true'] .rgu-welcome__item-icon,
+.rgu-welcome__item-static[aria-disabled='true'] .rgu-welcome__item-description {
+  color: var(--rgu-color-disabled-text);
+}
+
+.rgu-welcome__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--rgu-space-2);
+  margin-top: var(--rgu-space-2);
+}

@@ -1,0 +1,104 @@
+.rgu-radar {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--rgu-space-2);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+}
+
+.rgu-radar__svg {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.rgu-radar__grid {
+  fill: var(--rgu-radar-grid-fill);
+  stroke: var(--rgu-radar-grid);
+  stroke-width: var(--rgu-radar-grid-width);
+}
+
+.rgu-radar__axis {
+  stroke: var(--rgu-radar-grid);
+  stroke-width: var(--rgu-radar-grid-width);
+}
+
+.rgu-radar__label {
+  fill: var(--rgu-color-text);
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.rgu-radar__area {
+  fill: var(--rgu-radar-area);
+  fill-opacity: var(--rgu-radar-area-opacity);
+  stroke: var(--rgu-radar-area);
+  stroke-width: var(--rgu-radar-line-width);
+  stroke-linejoin: miter;
+}
+
+.rgu-radar__dot {
+  fill: var(--rgu-radar-area);
+}
+
+.rgu-radar__series--1 {
+  --rgu-radar-area: var(--rgu-radar-series-1);
+}
+
+.rgu-radar__series--2 {
+  --rgu-radar-area: var(--rgu-radar-series-2);
+}
+
+.rgu-radar__series--3 {
+  --rgu-radar-area: var(--rgu-radar-series-3);
+}
+
+.rgu-radar__series--4 {
+  --rgu-radar-area: var(--rgu-radar-series-4);
+}
+
+.rgu-radar__legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--rgu-space-2) var(--rgu-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rgu-radar__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rgu-space-1);
+}
+
+.rgu-radar__swatch {
+  box-sizing: border-box;
+  width: var(--rgu-space-3);
+  height: var(--rgu-space-3);
+  background: var(--rgu-radar-area);
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+}
+
+.rgu-radar__swatch--1 {
+  --rgu-radar-area: var(--rgu-radar-series-1);
+}
+
+.rgu-radar__swatch--2 {
+  --rgu-radar-area: var(--rgu-radar-series-2);
+}
+
+.rgu-radar__swatch--3 {
+  --rgu-radar-area: var(--rgu-radar-series-3);
+}
+
+.rgu-radar__swatch--4 {
+  --rgu-radar-area: var(--rgu-radar-series-4);
+}

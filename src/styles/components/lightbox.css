@@ -1,0 +1,111 @@
+.rgu-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: var(--rgu-layer-overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--rgu-space-3);
+  box-sizing: border-box;
+  padding: var(--rgu-space-3);
+  background: var(--rgu-backdrop-color);
+  color: var(--rgu-color-text);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+}
+
+.rgu-lightbox:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: calc(var(--rgu-border-inner-gap) * -1);
+}
+
+.rgu-lightbox__figure {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  max-width: 80%;
+  max-height: 100%;
+  margin: 0;
+  padding: var(--rgu-space-2);
+  background: var(--rgu-color-popup-bg);
+  background-image: var(--rgu-surface-image);
+  border: var(--rgu-border-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+  box-shadow:
+    inset 0 0 0 var(--rgu-border-inner-gap) var(--rgu-color-bg),
+    inset 0 0 0 calc(var(--rgu-border-inner-gap) + var(--rgu-border-inner-width)) var(--rgu-border-inner-color),
+    var(--rgu-shadow);
+}
+
+.rgu-lightbox__image {
+  display: block;
+  min-height: 0;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.rgu-lightbox__caption {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--rgu-space-3);
+  padding-top: var(--rgu-space-2);
+}
+
+.rgu-lightbox__count {
+  margin-left: auto;
+  color: var(--rgu-color-text-muted);
+}
+
+.rgu-lightbox__nav,
+.rgu-lightbox__close {
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--rgu-space-1) var(--rgu-space-2);
+  font: inherit;
+  color: var(--rgu-color-text);
+  background: var(--rgu-color-bg);
+  border: var(--rgu-border-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+  cursor: pointer;
+}
+
+/* Symbols reuse the theme's cursor symbol (flipped for previous) */
+.rgu-lightbox__nav::before,
+.rgu-lightbox__close::before {
+  display: inline-block;
+}
+
+.rgu-lightbox__nav--prev::before {
+  content: var(--rgu-cursor-content);
+  transform: scaleX(-1);
+}
+
+.rgu-lightbox__nav--next::before {
+  content: var(--rgu-cursor-content);
+}
+
+.rgu-lightbox__close {
+  position: absolute;
+  top: var(--rgu-space-3);
+  right: var(--rgu-space-3);
+}
+
+.rgu-lightbox__close::before {
+  content: var(--rgu-check-indeterminate-content);
+}
+
+.rgu-lightbox__nav:focus-visible,
+.rgu-lightbox__close:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}
+
+.rgu-lightbox__nav:disabled {
+  color: var(--rgu-color-disabled-text);
+  background: var(--rgu-color-disabled-bg);
+  cursor: not-allowed;
+}

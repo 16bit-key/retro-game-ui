@@ -1,0 +1,108 @@
+.rgu-speeddial {
+  position: relative;
+  display: inline-flex;
+  color: var(--rgu-color-text);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+}
+
+/* DOM order is trigger → action list. The order is reversed to match the direction it expands */
+.rgu-speeddial--up {
+  flex-direction: column-reverse;
+  align-items: flex-end;
+}
+
+.rgu-speeddial--down {
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.rgu-speeddial--bottom-right,
+.rgu-speeddial--bottom-left,
+.rgu-speeddial--top-right,
+.rgu-speeddial--top-left {
+  position: fixed;
+  z-index: 5;
+}
+
+.rgu-speeddial--bottom-right {
+  right: var(--rgu-space-3);
+  bottom: var(--rgu-space-3);
+}
+
+.rgu-speeddial--bottom-left {
+  left: var(--rgu-space-3);
+  bottom: var(--rgu-space-3);
+  align-items: flex-start;
+}
+
+.rgu-speeddial--top-right {
+  right: var(--rgu-space-3);
+  top: var(--rgu-space-3);
+}
+
+.rgu-speeddial--top-left {
+  left: var(--rgu-space-3);
+  top: var(--rgu-space-3);
+  align-items: flex-start;
+}
+
+.rgu-speeddial__actions {
+  display: flex;
+  gap: var(--rgu-space-1);
+  margin: var(--rgu-space-1) 0;
+}
+
+.rgu-speeddial--up .rgu-speeddial__actions {
+  flex-direction: column-reverse;
+}
+
+.rgu-speeddial--down .rgu-speeddial__actions {
+  flex-direction: column;
+}
+
+.rgu-speeddial__action {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rgu-space-2);
+  margin: 0;
+  padding: var(--rgu-space-1) var(--rgu-space-3);
+  background: var(--rgu-color-popup-bg);
+  color: var(--rgu-color-text);
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: inherit;
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.rgu-speeddial__action:hover:not(:disabled),
+.rgu-speeddial__action:focus-visible {
+  background: var(--rgu-color-bg-alt);
+}
+
+/* Cursor-like hover presentation (same approach as Button) */
+.rgu-speeddial__action:hover:not(:disabled) .rgu-speeddial__label::before,
+.rgu-speeddial__action:focus-visible .rgu-speeddial__label::before {
+  content: var(--rgu-cursor-content);
+  margin-right: var(--rgu-space-1);
+  color: var(--rgu-cursor-color);
+}
+
+.rgu-speeddial__action:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}
+
+.rgu-speeddial__action:disabled {
+  background: var(--rgu-color-disabled-bg);
+  color: var(--rgu-color-disabled-text);
+  border-color: var(--rgu-color-disabled-text);
+  cursor: not-allowed;
+}

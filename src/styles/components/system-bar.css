@@ -1,0 +1,25 @@
+/* Thin info bar at the very top. The border is only on the bottom edge, and the text is subdued. */
+.rgu-systembar {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--rgu-space-3);
+  width: 100%;
+  padding: 0 var(--rgu-space-3);
+  background: var(--rgu-color-bg-alt);
+  color: var(--rgu-color-text-muted);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  border-bottom: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+}
+
+.rgu-systembar__start,
+.rgu-systembar__end {
+  display: flex;
+  align-items: center;
+  gap: var(--rgu-space-2);
+  min-width: 0;
+}

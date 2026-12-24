@@ -1,0 +1,56 @@
+/* Breadcrumbs. The separator puts a theme token into a pseudo-element. The current location uses the accent color. */
+.rgu-breadcrumbs {
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text-muted);
+}
+
+.rgu-breadcrumbs__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--rgu-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rgu-breadcrumbs__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rgu-space-2);
+}
+
+.rgu-breadcrumbs__item + .rgu-breadcrumbs__item::before {
+  content: var(--rgu-breadcrumb-separator-content);
+  color: var(--rgu-color-text-muted);
+}
+
+.rgu-breadcrumbs__item[aria-current='page'] {
+  color: var(--rgu-color-accent);
+}
+
+.rgu-breadcrumbs__link {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--rgu-color-text);
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.rgu-breadcrumbs__link:hover {
+  color: var(--rgu-color-accent);
+}
+
+.rgu-breadcrumbs__link:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}

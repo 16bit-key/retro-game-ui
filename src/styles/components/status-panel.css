@@ -1,0 +1,61 @@
+/* Status display (StatusPanel), and the bar + number part shared with PartyList. */
+.rgu-status-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rgu-space-2);
+  box-sizing: border-box;
+  padding: var(--rgu-space-2) var(--rgu-space-3);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+}
+
+.rgu-status-panel__head {
+  display: flex;
+  align-items: center;
+  gap: var(--rgu-space-2);
+}
+
+.rgu-status-panel__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+}
+
+.rgu-status-panel__name {
+  min-width: 0;
+}
+
+.rgu-status-panel__level {
+  margin-left: auto;
+  color: var(--rgu-color-text-muted);
+}
+
+.rgu-stat-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--rgu-space-2);
+}
+
+.rgu-stat-bar__gauge {
+  flex: 1;
+  min-width: 0;
+}
+
+.rgu-stat-bar__value {
+  flex: none;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.rgu-stat-bar--compact .rgu-stat-bar__value {
+  color: var(--rgu-color-text-muted);
+}
+
+.rgu-status-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rgu-space-1);
+}

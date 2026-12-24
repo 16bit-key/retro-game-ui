@@ -1,0 +1,28 @@
+/* Code display. Shown only with a monospace font and a background color (no syntax highlighting). */
+.rgu-code {
+  box-sizing: border-box;
+  background: var(--rgu-color-bg-alt);
+  color: var(--rgu-color-text);
+  font-family: ui-monospace, monospace;
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  border-radius: var(--rgu-radius);
+}
+
+.rgu-code--inline {
+  padding: 0 var(--rgu-space-1);
+}
+
+.rgu-code--block {
+  display: block;
+  margin: 0;
+  padding: var(--rgu-space-2) var(--rgu-space-3);
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-inner-color);
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.rgu-code--block > code {
+  font-family: inherit;
+}

@@ -1,0 +1,58 @@
+.rgu-progress-circular {
+  --rgu-progress-circular-tone: var(--rgu-color-accent);
+  position: relative;
+  display: inline-block;
+  box-sizing: border-box;
+  width: var(--rgu-progress-circular-size);
+  color: var(--rgu-color-text);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  vertical-align: middle;
+}
+
+.rgu-progress-circular--warning {
+  --rgu-progress-circular-tone: var(--rgu-color-warning);
+}
+
+.rgu-progress-circular--danger {
+  --rgu-progress-circular-tone: var(--rgu-color-danger);
+}
+
+.rgu-progress-circular__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.rgu-progress-circular__track {
+  stroke: var(--rgu-color-disabled-bg);
+}
+
+.rgu-progress-circular__fill {
+  stroke: var(--rgu-progress-circular-tone);
+}
+
+.rgu-progress-circular__value {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* A semicircle aligns the value to the bottom edge */
+.rgu-progress-circular--half .rgu-progress-circular__value {
+  align-items: flex-end;
+}
+
+.rgu-progress-circular--indeterminate .rgu-progress-circular__svg {
+  animation: rgu-spinner-rotate var(--rgu-spinner-duration) var(--rgu-spinner-timing) infinite;
+}
+
+/* A semicircle loses its shape when rotated, so indeterminate is shown by blinking rather than rotation */
+.rgu-progress-circular--half.rgu-progress-circular--indeterminate .rgu-progress-circular__svg {
+  animation: rgu-skeleton-pulse var(--rgu-skeleton-duration) var(--rgu-skeleton-timing) infinite;
+}

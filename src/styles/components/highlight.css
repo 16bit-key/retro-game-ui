@@ -1,0 +1,6 @@
+/* Emphasis of the matched part. Inverted onto an accent-colored background. */
+.rgu-highlight__mark {
+  background: var(--rgu-color-accent);
+  color: var(--rgu-color-accent-text);
+  padding: 0;
+}

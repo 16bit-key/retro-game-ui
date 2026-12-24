@@ -1,0 +1,58 @@
+.rgu-notification {
+  --rgu-notification-tone: var(--rgu-color-accent);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--rgu-space-2);
+  box-sizing: border-box;
+  /* Widen the left spacing to make room for the tone-colored band at the left edge (thickness derived from the border token) */
+  padding: var(--rgu-space-2) var(--rgu-space-3) var(--rgu-space-2)
+    calc(var(--rgu-space-3) + var(--rgu-border-width) * 2);
+  background: var(--rgu-color-bg);
+  color: var(--rgu-color-text);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+  box-shadow: inset calc(var(--rgu-border-width) * 2) 0 0 0 var(--rgu-notification-tone);
+}
+
+.rgu-notification--success {
+  --rgu-notification-tone: var(--rgu-color-success);
+}
+
+.rgu-notification--warning {
+  --rgu-notification-tone: var(--rgu-color-warning);
+}
+
+.rgu-notification--danger {
+  --rgu-notification-tone: var(--rgu-color-danger);
+}
+
+.rgu-notification__body {
+  flex: 1;
+}
+
+.rgu-notification__title {
+  margin: 0;
+  color: var(--rgu-notification-tone);
+}
+
+.rgu-notification__close {
+  flex: none;
+  margin: 0;
+  padding: 0 var(--rgu-space-1);
+  background: transparent;
+  color: var(--rgu-color-text);
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  border: 0;
+  cursor: pointer;
+}
+
+.rgu-notification__close:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}

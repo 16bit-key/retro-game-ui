@@ -1,0 +1,127 @@
+.rgu-colorpicker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rgu-space-2);
+  box-sizing: border-box;
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+}
+
+/*
+ * Saturation/brightness surface. CSS owns the gradient shape, and the end colors are theme tokens (--rgu-colorpicker-light / dark);
+ * only the central hue is passed from the component via --rgu-colorpicker-hue (a dynamic value).
+ * Vertically, top is bright and bottom is dark; horizontally, left is achromatic and right is the pure hue.
+ */
+.rgu-colorpicker__surface {
+  position: relative;
+  box-sizing: border-box;
+  height: calc(var(--rgu-space-3) * 8);
+  background-color: var(--rgu-colorpicker-hue, var(--rgu-colorpicker-light));
+  background-image:
+    linear-gradient(to top, var(--rgu-colorpicker-dark), transparent),
+    linear-gradient(to right, var(--rgu-colorpicker-light), transparent);
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+  touch-action: none;
+  cursor: crosshair;
+}
+
+/* Bands (hue and opacity). The component supplies the background gradient inline; only the opacity backdrop is defined here */
+.rgu-colorpicker__strip {
+  position: relative;
+  box-sizing: border-box;
+  height: var(--rgu-space-3);
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+  touch-action: none;
+  cursor: pointer;
+}
+
+.rgu-colorpicker__strip--alpha {
+  background-color: var(--rgu-color-bg-alt);
+}
+
+/* The thumb uses the border style (a bordered game cursor). The component supplies its position (left / top in %) inline */
+.rgu-colorpicker__thumb {
+  position: absolute;
+  top: 50%;
+  box-sizing: border-box;
+  width: var(--rgu-space-2);
+  height: calc(var(--rgu-space-3) + var(--rgu-space-2));
+  transform: translate(-50%, -50%);
+  background: var(--rgu-color-popup-bg);
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+}
+
+.rgu-colorpicker__thumb--surface {
+  width: var(--rgu-space-3);
+  height: var(--rgu-space-3);
+  background: transparent;
+  border-color: var(--rgu-colorpicker-light);
+  outline: var(--rgu-border-inner-width) solid var(--rgu-colorpicker-dark);
+}
+
+.rgu-colorpicker__thumb:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}
+
+.rgu-colorpicker__row {
+  display: flex;
+  align-items: stretch;
+  gap: var(--rgu-space-2);
+}
+
+.rgu-colorpicker__preview {
+  flex: none;
+  box-sizing: border-box;
+  width: calc(var(--rgu-space-3) * 2);
+  background-color: var(--rgu-color-bg-alt);
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+}
+
+.rgu-colorpicker__input {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: var(--rgu-space-1) var(--rgu-space-2);
+  background: var(--rgu-color-popup-bg);
+  color: var(--rgu-color-text);
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: inherit;
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+}
+
+.rgu-colorpicker__input:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}
+
+.rgu-colorpicker__input[aria-invalid='true'] {
+  border-color: var(--rgu-color-danger);
+}
+
+.rgu-colorpicker[data-disabled='true'] {
+  color: var(--rgu-color-disabled-text);
+}
+
+.rgu-colorpicker[data-disabled='true'] .rgu-colorpicker__surface,
+.rgu-colorpicker[data-disabled='true'] .rgu-colorpicker__strip {
+  cursor: not-allowed;
+  border-color: var(--rgu-color-disabled-text);
+}
+
+.rgu-colorpicker__input:disabled {
+  background: var(--rgu-color-disabled-bg);
+  color: var(--rgu-color-disabled-text);
+  border-color: var(--rgu-color-disabled-text);
+  cursor: not-allowed;
+}

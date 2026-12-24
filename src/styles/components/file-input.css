@@ -1,0 +1,80 @@
+/* Load order: @after input.css (load after it to keep the priority of rules that may overlap on the same element) */
+/* The label and error styles are shared with Input (input.css). This file defines the arrangement of "button + file-name field + clear". */
+.rgu-fileinput__row {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: var(--rgu-space-2);
+}
+
+/* The real input is placed off-screen and opened from the button (the button receives focus) */
+.rgu-fileinput__native {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.rgu-fileinput__button,
+.rgu-fileinput__clear {
+  flex: none;
+  box-sizing: border-box;
+  padding: var(--rgu-space-1) var(--rgu-space-2);
+  background: var(--rgu-color-bg);
+  color: var(--rgu-color-text);
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: inherit;
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+  cursor: pointer;
+}
+
+.rgu-fileinput__button:hover:not(:disabled),
+.rgu-fileinput__clear:hover:not(:disabled) {
+  background: var(--rgu-color-bg-alt);
+}
+
+.rgu-fileinput__button:focus-visible,
+.rgu-fileinput__clear:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}
+
+.rgu-fileinput__button:active:not(:disabled),
+.rgu-fileinput__clear:active:not(:disabled) {
+  background: var(--rgu-color-accent);
+  color: var(--rgu-color-accent-text);
+}
+
+.rgu-fileinput__button[aria-invalid='true'] {
+  border-color: var(--rgu-color-danger);
+}
+
+.rgu-fileinput__button:disabled,
+.rgu-fileinput__clear:disabled {
+  background: var(--rgu-color-disabled-bg);
+  color: var(--rgu-color-disabled-text);
+  border-color: var(--rgu-color-disabled-text);
+  cursor: not-allowed;
+}
+
+.rgu-fileinput__files {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--rgu-space-1) var(--rgu-space-2);
+  background: var(--rgu-color-bg);
+  list-style: none;
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+  overflow-wrap: anywhere;
+}
+
+.rgu-fileinput__files[data-empty] {
+  color: var(--rgu-color-text-muted);
+}

@@ -1,0 +1,94 @@
+/* Date picker. The basics of the heading, grid and cells are in calendar.css. This file is the style for the interactive day, month and year buttons */
+.rgu-datepicker__title {
+  box-sizing: border-box;
+  padding: var(--rgu-space-1) var(--rgu-space-2);
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  border: var(--rgu-border-inner-width) solid transparent;
+  border-radius: var(--rgu-radius);
+  cursor: pointer;
+}
+
+.rgu-datepicker__title:hover:not(:disabled) {
+  background: var(--rgu-color-bg-alt);
+}
+
+.rgu-datepicker__title:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}
+
+.rgu-datepicker .rgu-calendar__cell {
+  padding: 0;
+}
+
+.rgu-datepicker__day,
+.rgu-datepicker__choice {
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--rgu-space-1);
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  border: var(--rgu-border-inner-width) solid transparent;
+  border-radius: var(--rgu-radius);
+  cursor: pointer;
+}
+
+.rgu-datepicker__day:hover:not([aria-disabled='true']),
+.rgu-datepicker__choice:hover:not([aria-disabled='true']) {
+  background: var(--rgu-color-bg-alt);
+}
+
+.rgu-datepicker__day:focus-visible,
+.rgu-datepicker__choice:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}
+
+/* Today (the cell border in the day grid; the item border for months and years) */
+.rgu-datepicker__choice[data-current='true'] {
+  border-color: var(--rgu-border-color);
+}
+
+/* Selected day, month and year are shown with a fill */
+.rgu-datepicker .rgu-calendar__cell[aria-selected='true'] .rgu-datepicker__day,
+.rgu-datepicker__choice[aria-pressed='true'] {
+  background: var(--rgu-color-accent);
+  color: var(--rgu-color-accent-text);
+}
+
+/* Days in the middle of a range get a light background. The ends (start and end) use the same fill as a selected day */
+.rgu-datepicker .rgu-calendar__cell[data-in-range='true'] {
+  background: var(--rgu-color-bg-alt);
+}
+
+.rgu-datepicker .rgu-calendar__cell[data-in-range='true'] .rgu-datepicker__day {
+  background: transparent;
+  color: var(--rgu-color-text);
+}
+
+.rgu-datepicker__day[aria-disabled='true'],
+.rgu-datepicker__choice[aria-disabled='true'] {
+  color: var(--rgu-color-disabled-text);
+  cursor: not-allowed;
+}
+
+.rgu-datepicker .rgu-calendar__cell[aria-selected='true'] .rgu-datepicker__day[aria-disabled='true'] {
+  background: var(--rgu-color-disabled-bg);
+}
+
+.rgu-datepicker__choices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--rgu-space-1);
+}
+
+.rgu-datepicker[data-disabled='true'] {
+  color: var(--rgu-color-disabled-text);
+}

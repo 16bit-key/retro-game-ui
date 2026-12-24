@@ -1,0 +1,79 @@
+.rgu-number-input {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rgu-space-1);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+}
+
+.rgu-number-input__label {
+  color: var(--rgu-color-text);
+}
+
+.rgu-number-input__box {
+  display: flex;
+  align-items: stretch;
+}
+
+.rgu-number-input__field {
+  box-sizing: border-box;
+  flex: 1;
+  min-width: 0;
+  padding: var(--rgu-space-1) var(--rgu-space-2);
+  background: var(--rgu-color-bg);
+  color: var(--rgu-color-text);
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: inherit;
+  text-align: right;
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+}
+
+/* The increment/decrement buttons are lined up at the right of the input field with their borders overlapping. */
+.rgu-number-input__button {
+  box-sizing: border-box;
+  margin: 0 0 0 calc(var(--rgu-border-inner-width) * -1);
+  padding: var(--rgu-space-1) var(--rgu-space-2);
+  background: var(--rgu-color-bg-alt);
+  color: var(--rgu-color-text);
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: inherit;
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+  cursor: pointer;
+}
+
+.rgu-number-input__button:hover:not(:disabled) {
+  color: var(--rgu-color-accent);
+}
+
+.rgu-number-input__field:focus-visible,
+.rgu-number-input__button:focus-visible {
+  position: relative;
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}
+
+.rgu-number-input__field[aria-invalid='true'] {
+  border-color: var(--rgu-color-danger);
+}
+
+.rgu-number-input__field:disabled,
+.rgu-number-input__button:disabled {
+  background: var(--rgu-color-disabled-bg);
+  color: var(--rgu-color-disabled-text);
+  border-color: var(--rgu-color-disabled-text);
+  cursor: not-allowed;
+}
+
+.rgu-number-input__error {
+  margin: 0;
+  color: var(--rgu-color-danger);
+}

@@ -1,0 +1,10 @@
+/* Copy button. The state is expressed by data-state (idle / copied / failed), and colors go through tokens. */
+.rgu-copy-button[data-state='copied'] {
+  color: var(--rgu-color-success);
+  border-color: var(--rgu-color-success);
+}
+
+.rgu-copy-button[data-state='failed'] {
+  color: var(--rgu-color-danger);
+  border-color: var(--rgu-color-danger);
+}

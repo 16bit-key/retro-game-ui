@@ -1,0 +1,85 @@
+.rgu-bottomnav {
+  box-sizing: border-box;
+  display: flex;
+  background: var(--rgu-color-bg);
+  color: var(--rgu-color-text);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  border: var(--rgu-border-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+  box-shadow:
+    inset 0 0 0 var(--rgu-border-inner-gap) var(--rgu-color-bg),
+    inset 0 0 0 calc(var(--rgu-border-inner-gap) + var(--rgu-border-inner-width)) var(--rgu-border-inner-color);
+}
+
+.rgu-bottomnav--fixed {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+}
+
+.rgu-bottomnav__item {
+  position: relative;
+  box-sizing: border-box;
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--rgu-space-1);
+  margin: 0;
+  padding: var(--rgu-space-2) var(--rgu-space-1);
+  background: transparent;
+  color: var(--rgu-color-text-muted);
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: inherit;
+  border: 0;
+  cursor: pointer;
+}
+
+.rgu-bottomnav__item:hover:not(:disabled) {
+  background: var(--rgu-color-bg-alt);
+  color: var(--rgu-color-text);
+}
+
+/* Current location: accent-colored text, with the cursor symbol prefixed */
+.rgu-bottomnav__item[aria-current='page'] {
+  color: var(--rgu-color-accent);
+  background: var(--rgu-color-bg-alt);
+}
+
+.rgu-bottomnav__item[aria-current='page'] .rgu-bottomnav__label::before {
+  content: var(--rgu-cursor-content);
+  margin-right: var(--rgu-space-1);
+  color: var(--rgu-cursor-color);
+}
+
+.rgu-bottomnav__item:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: calc(var(--rgu-border-inner-gap) * -1);
+}
+
+.rgu-bottomnav__item:disabled {
+  background: var(--rgu-color-disabled-bg);
+  color: var(--rgu-color-disabled-text);
+  cursor: not-allowed;
+}
+
+.rgu-bottomnav__icon {
+  position: relative;
+  display: inline-block;
+}
+
+/* Overlaid at the upper right of the symbol (place a Badge, etc.) */
+.rgu-bottomnav__badge {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  transform: translate(calc(var(--rgu-space-1) * -1), -50%);
+  white-space: nowrap;
+}

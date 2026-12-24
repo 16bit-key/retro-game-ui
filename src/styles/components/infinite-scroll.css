@@ -1,0 +1,62 @@
+/* Vertical infinite scroll. Only when scrollable (data-scrollable) does the element itself become the scroll area. */
+.rgu-infinitescroll {
+  box-sizing: border-box;
+  color: var(--rgu-color-text);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+}
+
+.rgu-infinitescroll[data-scrollable] {
+  overflow-y: auto;
+  background: var(--rgu-color-bg);
+  border: var(--rgu-border-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+}
+
+.rgu-infinitescroll[data-scrollable]:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}
+
+.rgu-infinitescroll__sentinel {
+  height: 0;
+}
+
+.rgu-infinitescroll__footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--rgu-space-2);
+  padding: var(--rgu-space-2);
+}
+
+.rgu-infinitescroll__status {
+  display: flex;
+  justify-content: center;
+}
+
+.rgu-infinitescroll__status:focus {
+  outline: none;
+}
+
+/* Native disabled is not used (to keep focus), so aria-disabled gives the look of being unpressable. */
+.rgu-infinitescroll__more[aria-disabled='true'] {
+  background: var(--rgu-color-disabled-bg);
+  color: var(--rgu-color-disabled-text);
+  border-color: var(--rgu-color-disabled-text);
+  cursor: not-allowed;
+}
+
+.rgu-infinitescroll__loader {
+  color: var(--rgu-color-accent);
+}
+
+.rgu-infinitescroll__end {
+  color: var(--rgu-color-text-muted);
+}
+
+.rgu-infinitescroll[aria-disabled='true'] {
+  color: var(--rgu-color-disabled-text);
+}

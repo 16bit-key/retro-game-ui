@@ -1,0 +1,32 @@
+.rgu-scrollarea {
+  box-sizing: border-box;
+  overflow-y: auto;
+  padding: var(--rgu-space-2);
+  background: var(--rgu-color-bg);
+  color: var(--rgu-color-text);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-inner-color);
+  border-radius: var(--rgu-radius);
+  scrollbar-color: var(--rgu-scroll-thumb) var(--rgu-scroll-track);
+}
+
+.rgu-scrollarea:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}
+
+.rgu-scrollarea::-webkit-scrollbar {
+  width: var(--rgu-space-2);
+}
+
+.rgu-scrollarea::-webkit-scrollbar-track {
+  background: var(--rgu-scroll-track);
+}
+
+.rgu-scrollarea::-webkit-scrollbar-thumb {
+  background: var(--rgu-scroll-thumb);
+  border-radius: var(--rgu-radius);
+}

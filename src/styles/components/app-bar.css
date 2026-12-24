@@ -1,0 +1,45 @@
+/* Thick-border, double-border bar at the very top of the screen. Three areas: left, center, right. */
+.rgu-appbar {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--rgu-space-3);
+  width: 100%;
+  padding: var(--rgu-space-2) var(--rgu-space-3);
+  background: var(--rgu-color-bg);
+  background-image: var(--rgu-surface-image);
+  color: var(--rgu-color-text);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  border: var(--rgu-border-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+  box-shadow:
+    inset 0 0 0 var(--rgu-border-inner-gap) var(--rgu-color-bg),
+    inset 0 0 0 calc(var(--rgu-border-inner-gap) + var(--rgu-border-inner-width)) var(--rgu-border-inner-color);
+}
+
+.rgu-appbar__start,
+.rgu-appbar__center,
+.rgu-appbar__end {
+  display: flex;
+  align-items: center;
+  gap: var(--rgu-space-2);
+  min-width: 0;
+}
+
+.rgu-appbar__start {
+  flex: 1 1 0;
+  color: var(--rgu-color-accent);
+}
+
+.rgu-appbar__center {
+  flex: 0 1 auto;
+  justify-content: center;
+}
+
+.rgu-appbar__end {
+  flex: 1 1 0;
+  justify-content: flex-end;
+}

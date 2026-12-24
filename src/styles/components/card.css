@@ -1,0 +1,43 @@
+/* Frame with an area structure (heading, media, body, actions). A single line + inner line, lighter than Window. */
+.rgu-card {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: var(--rgu-color-bg);
+  background-image: var(--rgu-surface-image);
+  color: var(--rgu-color-text);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  border: var(--rgu-border-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+  box-shadow: var(--rgu-shadow);
+}
+
+.rgu-card__header {
+  padding: var(--rgu-space-2) var(--rgu-space-3);
+  color: var(--rgu-color-accent);
+  background: var(--rgu-color-bg-alt);
+  border-bottom: var(--rgu-border-inner-width) solid var(--rgu-border-inner-color);
+}
+
+.rgu-card__media {
+  display: block;
+  border-bottom: var(--rgu-border-inner-width) solid var(--rgu-border-inner-color);
+}
+
+.rgu-card__body {
+  flex: 1;
+  padding: var(--rgu-space-3);
+}
+
+.rgu-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--rgu-space-2);
+  padding: var(--rgu-space-2) var(--rgu-space-3);
+  border-top: var(--rgu-border-inner-width) solid var(--rgu-border-inner-color);
+}

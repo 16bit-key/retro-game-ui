@@ -1,0 +1,38 @@
+/* Load order: @after spinner.css (load after it to keep the priority of rules that may overlap on the same element) */
+.rgu-loading-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  color: var(--rgu-color-text);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+}
+
+.rgu-loading-overlay--fixed {
+  position: fixed;
+}
+
+.rgu-loading-overlay__scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--rgu-overlay-color);
+  opacity: var(--rgu-overlay-opacity);
+}
+
+.rgu-loading-overlay__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--rgu-space-2);
+}
+
+.rgu-loading-overlay__text {
+  text-align: center;
+}

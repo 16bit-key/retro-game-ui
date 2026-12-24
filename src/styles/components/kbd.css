@@ -1,0 +1,17 @@
+/* Key display. A small frame like a keycap with a thicker bottom edge. */
+.rgu-kbd {
+  display: inline-block;
+  box-sizing: border-box;
+  min-width: calc(var(--rgu-font-size) * 1.5);
+  padding: 0 var(--rgu-space-1);
+  background: var(--rgu-color-bg-alt);
+  color: var(--rgu-color-text);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  text-align: center;
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-bottom-width: var(--rgu-border-width);
+  border-radius: var(--rgu-radius);
+}

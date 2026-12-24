@@ -1,0 +1,51 @@
+/* Metric display. The state color for increase/decrease is switched by data-tone (good / bad / flat). */
+.rgu-statistic {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--rgu-space-1);
+  box-sizing: border-box;
+  color: var(--rgu-color-text);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+}
+
+.rgu-statistic__label {
+  color: var(--rgu-color-text-muted);
+}
+
+.rgu-statistic__row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--rgu-space-2);
+}
+
+.rgu-statistic__value {
+  font-size: calc(var(--rgu-font-size) * 2);
+  line-height: var(--rgu-line-height);
+}
+
+.rgu-statistic__trend {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--rgu-space-1);
+  color: var(--rgu-color-text-muted);
+}
+
+.rgu-statistic__trend[data-tone='good'] {
+  color: var(--rgu-color-success);
+}
+
+.rgu-statistic__trend[data-tone='bad'] {
+  color: var(--rgu-color-danger);
+}
+
+/* The symbol is for appearance; the text for screen readers is visually hidden. */
+.rgu-statistic__sr {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

@@ -1,0 +1,93 @@
+.rgu-radial-bar-chart {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rgu-space-3);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+}
+
+.rgu-radial-bar-chart__svg {
+  flex: none;
+  width: calc(var(--rgu-space-3) * 10);
+  height: calc(var(--rgu-space-3) * 10);
+}
+
+.rgu-radial-bar-chart__track,
+.rgu-radial-bar-chart__arc {
+  fill: none;
+}
+
+.rgu-radial-bar-chart__track {
+  stroke: var(--rgu-gauge-track);
+}
+
+.rgu-radial-bar-chart__arc {
+  stroke: var(--rgu-color-accent);
+}
+
+.rgu-radial-bar-chart__ring--normal .rgu-radial-bar-chart__arc {
+  stroke: var(--rgu-gauge-fill);
+}
+
+.rgu-radial-bar-chart__ring--warning .rgu-radial-bar-chart__arc {
+  stroke: var(--rgu-gauge-fill-warning);
+}
+
+.rgu-radial-bar-chart__ring--danger .rgu-radial-bar-chart__arc {
+  stroke: var(--rgu-gauge-fill-danger);
+}
+
+.rgu-radial-bar-chart__legend {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rgu-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rgu-radial-bar-chart__item {
+  display: flex;
+  align-items: center;
+  gap: var(--rgu-space-2);
+}
+
+.rgu-radial-bar-chart__swatch {
+  flex: none;
+  box-sizing: border-box;
+  width: var(--rgu-space-3);
+  height: var(--rgu-space-3);
+  background: var(--rgu-color-accent);
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+}
+
+.rgu-radial-bar-chart__item--normal .rgu-radial-bar-chart__swatch {
+  background: var(--rgu-gauge-fill);
+}
+
+.rgu-radial-bar-chart__item--warning .rgu-radial-bar-chart__swatch {
+  background: var(--rgu-gauge-fill-warning);
+}
+
+.rgu-radial-bar-chart__item--danger .rgu-radial-bar-chart__swatch {
+  background: var(--rgu-gauge-fill-danger);
+}
+
+.rgu-radial-bar-chart__value {
+  margin-left: auto;
+}
+
+.rgu-radial-bar-chart[data-disabled='true'] {
+  color: var(--rgu-color-disabled-text);
+}
+
+.rgu-radial-bar-chart[data-disabled='true'] .rgu-radial-bar-chart__arc {
+  stroke: var(--rgu-color-disabled-text);
+}
+
+.rgu-radial-bar-chart[data-disabled='true'] .rgu-radial-bar-chart__swatch {
+  background: var(--rgu-color-disabled-text);
+}

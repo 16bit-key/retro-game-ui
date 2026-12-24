@@ -1,0 +1,41 @@
+.rgu-rating {
+  display: inline-flex;
+  gap: var(--rgu-space-1);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+}
+
+/* The symbol is swapped with a theme token (a character). Whether it is filled is decided by data-filled. */
+.rgu-rating__item {
+  color: var(--rgu-rating-off-color);
+  cursor: pointer;
+}
+
+.rgu-rating__item::before {
+  content: var(--rgu-rating-off-content);
+}
+
+.rgu-rating__item[data-filled='true'] {
+  color: var(--rgu-rating-on-color);
+}
+
+.rgu-rating__item[data-filled='true']::before {
+  content: var(--rgu-rating-on-content);
+}
+
+.rgu-rating:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}
+
+.rgu-rating[data-readonly='true'] .rgu-rating__item {
+  cursor: default;
+}
+
+.rgu-rating[data-disabled='true'] .rgu-rating__item {
+  color: var(--rgu-color-disabled-text);
+  cursor: not-allowed;
+}

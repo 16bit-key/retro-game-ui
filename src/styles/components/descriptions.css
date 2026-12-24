@@ -1,0 +1,48 @@
+/* Table of label/value pairs. The number of columns is taken from the inline grid-template-columns. */
+.rgu-descriptions {
+  box-sizing: border-box;
+  color: var(--rgu-color-text);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+}
+
+.rgu-descriptions__title {
+  padding: var(--rgu-space-1) var(--rgu-space-2);
+  background: var(--rgu-color-bg-alt);
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-bottom: 0;
+}
+
+.rgu-descriptions__list {
+  display: grid;
+  /* Clip on the border side so the background corners of the edge pair's cells do not stick out past the border's rounded corners */
+  overflow: hidden;
+  margin: 0;
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+}
+
+.rgu-descriptions__title + .rgu-descriptions__list {
+  border-radius: 0;
+}
+
+.rgu-descriptions__pair {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-inner-color);
+  margin: calc(-1 * var(--rgu-border-inner-width)) 0 0 calc(-1 * var(--rgu-border-inner-width));
+}
+
+.rgu-descriptions__label {
+  padding: var(--rgu-space-1) var(--rgu-space-2);
+  background: var(--rgu-color-bg-alt);
+  color: var(--rgu-color-text-muted);
+}
+
+.rgu-descriptions__value {
+  margin: 0;
+  padding: var(--rgu-space-1) var(--rgu-space-2);
+  background: var(--rgu-color-bg);
+}

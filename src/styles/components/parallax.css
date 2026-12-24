@@ -1,0 +1,32 @@
+/* The background is a dedicated layer made taller above and below, moved by a translateY (with an upper limit) that the component supplies inline. The content stays in front. */
+.rgu-parallax {
+  position: relative;
+  box-sizing: border-box;
+  padding: var(--rgu-space-3);
+  background-color: var(--rgu-color-bg-alt);
+  color: var(--rgu-color-text);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  border: var(--rgu-border-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+  overflow: hidden;
+}
+
+/* The extra amount above and below is --rgu-parallax-reach (supplied inline by the component). Same value as the offset limit. */
+.rgu-parallax__bg {
+  position: absolute;
+  top: calc(-1 * var(--rgu-parallax-reach));
+  right: 0;
+  bottom: calc(-1 * var(--rgu-parallax-reach));
+  left: 0;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  pointer-events: none;
+}
+
+.rgu-parallax__body {
+  position: relative;
+}

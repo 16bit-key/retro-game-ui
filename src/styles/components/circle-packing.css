@@ -1,0 +1,78 @@
+/* The size can be overridden with width / height (or className). All colors go through tokens */
+.rgu-circle-packing {
+  display: inline-block;
+  width: calc(var(--rgu-space-3) * 16);
+  height: calc(var(--rgu-space-3) * 16);
+  max-width: 100%;
+  vertical-align: middle;
+  font-family: var(--rgu-font-family);
+  font-weight: var(--rgu-font-weight);
+}
+
+.rgu-circle-packing__circle {
+  vector-effect: non-scaling-stroke;
+}
+
+.rgu-circle-packing__node--group .rgu-circle-packing__circle {
+  fill: var(--rgu-color-bg-alt);
+  stroke: var(--rgu-border-color);
+  stroke-width: var(--rgu-border-inner-width);
+}
+
+.rgu-circle-packing__node--leaf .rgu-circle-packing__circle {
+  fill: var(--rgu-color-accent);
+  fill-opacity: 0.35;
+  stroke: var(--rgu-border-color);
+  stroke-width: var(--rgu-border-inner-width);
+}
+
+.rgu-circle-packing__label {
+  fill: var(--rgu-color-text);
+  pointer-events: none;
+  user-select: none;
+}
+
+.rgu-circle-packing__node--leaf[role='button'] {
+  cursor: pointer;
+  outline: none;
+}
+
+.rgu-circle-packing__node--leaf[role='button']:not([aria-disabled='true']):hover .rgu-circle-packing__circle {
+  fill-opacity: 0.6;
+}
+
+.rgu-circle-packing__node--leaf[role='button']:focus-visible .rgu-circle-packing__circle {
+  stroke: var(--rgu-color-accent);
+  stroke-width: var(--rgu-border-width);
+}
+
+/* A selected leaf has an accent fill, so the focus outline uses a separate token to remain distinguishable */
+.rgu-circle-packing__node--selected[role='button']:focus-visible .rgu-circle-packing__circle {
+  stroke: var(--rgu-color-text);
+}
+
+.rgu-circle-packing__node--selected .rgu-circle-packing__circle,
+.rgu-circle-packing__node--selected[role='button']:not([aria-disabled='true']):hover .rgu-circle-packing__circle {
+  fill: var(--rgu-color-accent);
+  fill-opacity: 1;
+}
+
+.rgu-circle-packing__node--selected .rgu-circle-packing__label {
+  fill: var(--rgu-color-accent-text);
+}
+
+.rgu-circle-packing--disabled .rgu-circle-packing__circle,
+.rgu-circle-packing--disabled .rgu-circle-packing__node--selected .rgu-circle-packing__circle {
+  fill: var(--rgu-color-disabled-bg);
+  fill-opacity: 1;
+  stroke: var(--rgu-color-disabled-text);
+}
+
+.rgu-circle-packing--disabled .rgu-circle-packing__label,
+.rgu-circle-packing--disabled .rgu-circle-packing__node--selected .rgu-circle-packing__label {
+  fill: var(--rgu-color-disabled-text);
+}
+
+.rgu-circle-packing--disabled .rgu-circle-packing__node--leaf[role='button'] {
+  cursor: not-allowed;
+}

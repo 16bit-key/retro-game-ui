@@ -1,0 +1,25 @@
+/* Load order: @after image.css (load after it to keep the priority of rules that may overlap on the same element) */
+/* The number of columns and the gap are changed with --rgu-imagelist-columns / --rgu-imagelist-gap */
+.rgu-imagelist {
+  display: grid;
+  grid-template-columns: repeat(var(--rgu-imagelist-columns, 3), minmax(0, 1fr));
+  gap: var(--rgu-imagelist-gap, var(--rgu-space-2));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  color: var(--rgu-color-text);
+}
+
+.rgu-imagelist__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rgu-space-1);
+  min-width: 0;
+}
+
+.rgu-imagelist__caption {
+  color: var(--rgu-color-text-muted);
+}

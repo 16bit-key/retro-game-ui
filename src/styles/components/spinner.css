@@ -1,0 +1,31 @@
+.rgu-spinner {
+  display: inline-block;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--rgu-spinner-size);
+  height: var(--rgu-spinner-size);
+  color: var(--rgu-color-accent);
+  vertical-align: middle;
+  line-height: 0;
+}
+
+.rgu-spinner__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: rgu-spinner-rotate var(--rgu-spinner-duration) var(--rgu-spinner-timing) infinite;
+}
+
+.rgu-spinner__track {
+  stroke: var(--rgu-color-disabled-bg);
+}
+
+.rgu-spinner__arc {
+  stroke: currentcolor;
+}
+
+@keyframes rgu-spinner-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}

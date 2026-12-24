@@ -1,0 +1,84 @@
+/* Suggested prompts. Suggestions are laid out in the same style as Button (border, cursor symbol) and wrap horizontally by default. */
+.rgu-prompts {
+  display: grid;
+  gap: var(--rgu-space-2);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+}
+
+.rgu-prompts__title {
+  color: var(--rgu-color-text-muted);
+}
+
+.rgu-prompts__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rgu-space-2);
+}
+
+.rgu-prompts--vertical .rgu-prompts__list {
+  flex-direction: column;
+  flex-wrap: nowrap;
+}
+
+.rgu-prompts__item {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  gap: var(--rgu-space-1);
+  padding: var(--rgu-space-1) var(--rgu-space-3) var(--rgu-space-1) calc(var(--rgu-space-3) + var(--rgu-space-2));
+  background: var(--rgu-color-bg);
+  color: var(--rgu-color-text);
+  font: inherit;
+  text-align: left;
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+  cursor: pointer;
+}
+
+.rgu-prompts__item::before {
+  content: var(--rgu-cursor-content);
+  position: absolute;
+  left: var(--rgu-space-1);
+  top: var(--rgu-space-1);
+  color: var(--rgu-cursor-color);
+  visibility: hidden;
+}
+
+.rgu-prompts__item:hover:not(:disabled)::before,
+.rgu-prompts__item:focus-visible:not(:disabled)::before {
+  visibility: visible;
+}
+
+.rgu-prompts__item:hover:not(:disabled) {
+  background: var(--rgu-color-bg-alt);
+}
+
+.rgu-prompts__item:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}
+
+.rgu-prompts__item:active:not(:disabled) {
+  background: var(--rgu-color-accent);
+  color: var(--rgu-color-accent-text);
+}
+
+.rgu-prompts__description {
+  color: var(--rgu-color-text-muted);
+}
+
+.rgu-prompts__item:active:not(:disabled) .rgu-prompts__description,
+.rgu-prompts__item:disabled .rgu-prompts__description {
+  color: inherit;
+}
+
+.rgu-prompts__item:disabled {
+  background: var(--rgu-color-disabled-bg);
+  color: var(--rgu-color-disabled-text);
+  border-color: var(--rgu-color-disabled-text);
+  cursor: not-allowed;
+}

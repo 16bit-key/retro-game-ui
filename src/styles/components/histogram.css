@@ -1,0 +1,37 @@
+.rgu-histogram {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  box-sizing: border-box;
+  height: calc(var(--rgu-space-3) * 5);
+  padding: var(--rgu-space-1);
+  background: var(--rgu-gauge-track);
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+  font-family: var(--rgu-font-family);
+  color: var(--rgu-color-text);
+}
+
+.rgu-histogram__bin {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Series overlap within the same bin, aligned at the bottom edge. */
+.rgu-histogram__bar {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: var(--rgu-gauge-fill);
+  opacity: 0.75;
+}
+
+.rgu-histogram__bar--warning {
+  background: var(--rgu-gauge-fill-warning);
+}
+
+.rgu-histogram__bar--danger {
+  background: var(--rgu-gauge-fill-danger);
+}

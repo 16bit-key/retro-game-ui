@@ -1,0 +1,70 @@
+.rgu-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rgu-space-1);
+}
+
+.rgu-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rgu-space-2);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+  cursor: pointer;
+}
+
+.rgu-radio__box {
+  position: relative;
+  box-sizing: border-box;
+  flex: none;
+  appearance: none;
+  width: calc(var(--rgu-space-3) + var(--rgu-space-1));
+  height: calc(var(--rgu-space-3) + var(--rgu-space-1));
+  margin: 0;
+  background: var(--rgu-color-bg);
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+  cursor: inherit;
+}
+
+/* The mark for the selected state uses the same token as the menu's cursor symbol. */
+.rgu-radio__box::before {
+  content: var(--rgu-cursor-content);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--rgu-cursor-color);
+  line-height: 1;
+  visibility: hidden;
+}
+
+.rgu-radio__box:checked::before {
+  visibility: visible;
+}
+
+.rgu-radio__box:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}
+
+.rgu-radio__box:disabled {
+  background: var(--rgu-color-disabled-bg);
+  border-color: var(--rgu-color-disabled-text);
+  cursor: not-allowed;
+}
+
+.rgu-radio__box:disabled::before {
+  color: var(--rgu-color-disabled-text);
+}
+
+.rgu-radio__box:disabled + .rgu-radio__label {
+  color: var(--rgu-color-disabled-text);
+}
+
+.rgu-radio:has(:disabled) {
+  cursor: not-allowed;
+}

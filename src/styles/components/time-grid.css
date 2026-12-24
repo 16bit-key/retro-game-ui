@@ -1,0 +1,198 @@
+.rgu-timegrid {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--rgu-space-2);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+}
+
+.rgu-timegrid__toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--rgu-space-2);
+}
+
+.rgu-timegrid__zoom {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 var(--rgu-space-2);
+  background: var(--rgu-color-bg);
+  color: var(--rgu-color-text);
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+  cursor: pointer;
+}
+
+.rgu-timegrid__zoom:focus-visible,
+.rgu-timegrid__event:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}
+
+.rgu-timegrid__zoom:disabled {
+  background: var(--rgu-color-disabled-bg);
+  color: var(--rgu-color-disabled-text);
+  cursor: not-allowed;
+}
+
+.rgu-timegrid__zoom-level {
+  color: var(--rgu-color-accent);
+}
+
+/* The outer border is a double border (same mechanism as Window). Only the inside scrolls */
+.rgu-timegrid__scroller {
+  box-sizing: border-box;
+  overflow: auto;
+  background: var(--rgu-color-bg);
+  background-image: var(--rgu-surface-image);
+  border: var(--rgu-border-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+  box-shadow:
+    inset 0 0 0 var(--rgu-border-inner-gap) var(--rgu-color-bg),
+    inset 0 0 0 calc(var(--rgu-border-inner-gap) + var(--rgu-border-inner-width)) var(--rgu-border-inner-color),
+    var(--rgu-shadow);
+}
+
+.rgu-timegrid__head,
+.rgu-timegrid__body {
+  --rgu-timegrid-col-min: calc(var(--rgu-space-3) * 7);
+  display: grid;
+  grid-template-columns: calc(var(--rgu-space-3) * 4) repeat(var(--rgu-timegrid-cols), minmax(var(--rgu-timegrid-col-min), 1fr));
+}
+
+.rgu-timegrid--week .rgu-timegrid__head,
+.rgu-timegrid--week .rgu-timegrid__body {
+  --rgu-timegrid-col-min: calc(var(--rgu-space-3) * 4);
+}
+
+.rgu-timegrid--day .rgu-timegrid__head,
+.rgu-timegrid--day .rgu-timegrid__body {
+  --rgu-timegrid-col-min: calc(var(--rgu-space-3) * 10);
+}
+
+.rgu-timegrid__head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--rgu-color-bg-alt);
+  border-bottom: var(--rgu-border-inner-width) solid var(--rgu-border-inner-color);
+}
+
+.rgu-timegrid__colhead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--rgu-space-1) var(--rgu-space-2);
+  border-left: var(--rgu-border-inner-width) solid var(--rgu-border-inner-color);
+}
+
+.rgu-timegrid__colhead-sub {
+  color: var(--rgu-color-text-muted);
+}
+
+.rgu-timegrid__body {
+  position: relative;
+}
+
+.rgu-timegrid__axis {
+  position: relative;
+  color: var(--rgu-color-text-muted);
+}
+
+.rgu-timegrid__tick {
+  position: absolute;
+  right: var(--rgu-space-2);
+  transform: translateY(-50%);
+  background: var(--rgu-color-bg);
+}
+
+.rgu-timegrid__column {
+  position: relative;
+  border-left: var(--rgu-border-inner-width) solid var(--rgu-border-inner-color);
+}
+
+.rgu-timegrid__line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: var(--rgu-border-inner-width) solid var(--rgu-color-disabled-bg);
+}
+
+.rgu-timegrid__sr {
+  position: absolute;
+  width: var(--rgu-border-inner-width);
+  height: var(--rgu-border-inner-width);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.rgu-timegrid__event {
+  position: absolute;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 var(--rgu-space-1);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow: hidden;
+  text-align: left;
+  background: var(--rgu-color-bg-alt);
+  color: var(--rgu-color-text);
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+  cursor: pointer;
+}
+
+.rgu-timegrid__event:hover {
+  border-color: var(--rgu-color-accent);
+}
+
+.rgu-timegrid__event-label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rgu-timegrid__event-info {
+  color: var(--rgu-color-text-muted);
+  white-space: nowrap;
+}
+
+.rgu-timegrid__event--accent {
+  background: var(--rgu-color-accent);
+  color: var(--rgu-color-accent-text);
+}
+
+.rgu-timegrid__event--success {
+  background: var(--rgu-color-success);
+  color: var(--rgu-color-accent-text);
+}
+
+.rgu-timegrid__event--warning {
+  background: var(--rgu-color-warning);
+  color: var(--rgu-color-accent-text);
+}
+
+.rgu-timegrid__event--danger {
+  background: var(--rgu-color-danger);
+  color: var(--rgu-color-accent-text);
+}
+
+.rgu-timegrid__event--accent .rgu-timegrid__event-info,
+.rgu-timegrid__event--success .rgu-timegrid__event-info,
+.rgu-timegrid__event--warning .rgu-timegrid__event-info,
+.rgu-timegrid__event--danger .rgu-timegrid__event-info {
+  color: inherit;
+}

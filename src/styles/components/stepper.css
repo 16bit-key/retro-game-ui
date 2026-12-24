@@ -1,0 +1,93 @@
+.rgu-stepper {
+  position: relative;
+  display: flex;
+  gap: var(--rgu-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--rgu-color-text);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+}
+
+.rgu-stepper--horizontal {
+  flex-direction: row;
+}
+
+.rgu-stepper--vertical {
+  flex-direction: column;
+}
+
+.rgu-stepper__step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--rgu-space-2);
+  color: var(--rgu-color-text-muted);
+}
+
+.rgu-stepper--horizontal .rgu-stepper__step {
+  flex: 1 1 0;
+}
+
+.rgu-stepper__marker {
+  box-sizing: border-box;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: calc(var(--rgu-space-3) * 2);
+  padding: 0 var(--rgu-space-1);
+  background: var(--rgu-color-bg);
+  color: inherit;
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+}
+
+/* Completed step: filled, with a check symbol character (swappable via tokens) */
+.rgu-stepper__step[data-state='complete'] {
+  color: var(--rgu-color-text);
+}
+
+.rgu-stepper__step[data-state='complete'] .rgu-stepper__marker {
+  background: var(--rgu-color-success);
+  color: var(--rgu-color-accent-text);
+}
+
+.rgu-stepper__step[data-state='complete'] .rgu-stepper__marker::before {
+  content: var(--rgu-check-mark-content);
+}
+
+/* Current step: accent color */
+.rgu-stepper__step[data-state='current'] {
+  color: var(--rgu-color-accent);
+}
+
+.rgu-stepper__step[data-state='current'] .rgu-stepper__marker {
+  background: var(--rgu-color-accent);
+  color: var(--rgu-color-accent-text);
+  border-color: var(--rgu-color-accent);
+}
+
+.rgu-stepper__body {
+  display: flex;
+  flex-direction: column;
+}
+
+.rgu-stepper__description {
+  color: var(--rgu-color-text-muted);
+}
+
+/* Screen-reader only (supplement for completion) */
+.rgu-stepper__sr {
+  position: absolute;
+  width: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

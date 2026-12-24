@@ -1,0 +1,102 @@
+/* Load order: @after gauge.css (load after it to keep the priority of rules that may overlap on the same element) */
+/* Small piece of information. In the selectable variant the body is a button and the remove button is a separate button (not nested). When selected, the background becomes the accent color and a check symbol character is prefixed. */
+.rgu-chip {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  background: var(--rgu-color-bg-alt);
+  color: var(--rgu-color-text);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-inner-color);
+  border-radius: var(--rgu-radius);
+}
+
+.rgu-chip__body {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 var(--rgu-space-2);
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: inherit;
+  border: 0;
+  border-radius: inherit;
+}
+
+button.rgu-chip__body {
+  cursor: pointer;
+}
+
+.rgu-chip__remove {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 var(--rgu-space-1);
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  border: 0;
+  border-left: var(--rgu-border-inner-width) solid var(--rgu-border-inner-color);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.rgu-chip__remove:hover:not(:disabled) {
+  color: var(--rgu-color-danger);
+}
+
+button.rgu-chip__body:hover:not(:disabled) {
+  background: var(--rgu-color-bg);
+}
+
+.rgu-chip--selected {
+  background: var(--rgu-color-accent);
+  color: var(--rgu-color-accent-text);
+  border-color: var(--rgu-color-accent);
+}
+
+.rgu-chip--selected .rgu-chip__body::before {
+  content: var(--rgu-check-mark-content);
+  margin-right: var(--rgu-space-1);
+}
+
+.rgu-chip--selected .rgu-chip__remove {
+  border-left-color: var(--rgu-color-accent-text);
+}
+
+.rgu-chip--selected button.rgu-chip__body:hover:not(:disabled) {
+  background: transparent;
+}
+
+.rgu-chip__body:focus-visible,
+.rgu-chip__remove:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}
+
+.rgu-chip--selected .rgu-chip__body:focus-visible,
+.rgu-chip--selected .rgu-chip__remove:focus-visible {
+  outline-color: var(--rgu-color-accent-text);
+  outline-offset: calc(var(--rgu-border-inner-gap) * -1);
+}
+
+.rgu-chip[aria-disabled='true'] {
+  background: var(--rgu-color-disabled-bg);
+  color: var(--rgu-color-disabled-text);
+  border-color: var(--rgu-color-disabled-text);
+}
+
+.rgu-chip[aria-disabled='true'] .rgu-chip__body,
+.rgu-chip[aria-disabled='true'] .rgu-chip__remove {
+  cursor: not-allowed;
+}
+
+.rgu-chip[aria-disabled='true'] .rgu-chip__remove {
+  border-left-color: var(--rgu-color-disabled-text);
+}

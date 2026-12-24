@@ -1,0 +1,181 @@
+.rgu-area-chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rgu-space-2);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+}
+
+.rgu-area-chart__body {
+  display: flex;
+  align-items: stretch;
+  gap: var(--rgu-space-2);
+}
+
+.rgu-area-chart__yaxis {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  height: calc(var(--rgu-space-3) * 10);
+  color: var(--rgu-color-text-muted);
+  line-height: 1;
+}
+
+.rgu-area-chart__plot {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  height: calc(var(--rgu-space-3) * 10);
+  background: var(--rgu-color-bg-alt);
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+  cursor: crosshair;
+  /* On touch, dragging horizontally moves the focus (vertical scrolling is left as is) */
+  touch-action: pan-y;
+}
+
+.rgu-area-chart__plot:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}
+
+.rgu-area-chart__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.rgu-area-chart__grid {
+  stroke: var(--rgu-chart-grid);
+  stroke-width: var(--rgu-chart-line-width);
+  stroke-dasharray: var(--rgu-space-1) var(--rgu-space-1);
+  stroke-opacity: var(--rgu-chart-grid-opacity);
+  vector-effect: non-scaling-stroke;
+}
+
+.rgu-area-chart__area {
+  fill: var(--rgu-chart-series-color);
+  fill-opacity: var(--rgu-chart-fill-opacity);
+  stroke: none;
+}
+
+.rgu-area-chart__line {
+  fill: none;
+  stroke: var(--rgu-chart-series-color);
+  stroke-width: var(--rgu-chart-line-width);
+  stroke-dasharray: var(--rgu-chart-series-dash);
+  stroke-linejoin: miter;
+  vector-effect: non-scaling-stroke;
+}
+
+.rgu-area-chart__guide {
+  stroke: var(--rgu-chart-guide);
+  stroke-width: var(--rgu-chart-line-width);
+  vector-effect: non-scaling-stroke;
+}
+
+.rgu-area-chart__series--1 {
+  --rgu-chart-series-color: var(--rgu-chart-series-1);
+  --rgu-chart-series-dash: var(--rgu-chart-series-1-dash);
+}
+
+.rgu-area-chart__series--2 {
+  --rgu-chart-series-color: var(--rgu-chart-series-2);
+  --rgu-chart-series-dash: var(--rgu-chart-series-2-dash);
+}
+
+.rgu-area-chart__series--3 {
+  --rgu-chart-series-color: var(--rgu-chart-series-3);
+  --rgu-chart-series-dash: var(--rgu-chart-series-3-dash);
+}
+
+.rgu-area-chart__series--4 {
+  --rgu-chart-series-color: var(--rgu-chart-series-4);
+  --rgu-chart-series-dash: var(--rgu-chart-series-4-dash);
+}
+
+.rgu-area-chart__xaxis {
+  display: flex;
+  justify-content: space-between;
+  color: var(--rgu-color-text-muted);
+}
+
+.rgu-area-chart__xlabel--active {
+  color: var(--rgu-color-text);
+}
+
+.rgu-area-chart__xlabel--active::before {
+  content: var(--rgu-cursor-content);
+  color: var(--rgu-cursor-color);
+}
+
+.rgu-area-chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rgu-space-2) var(--rgu-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rgu-area-chart__legend-item {
+  display: flex;
+  align-items: center;
+  gap: var(--rgu-space-1);
+}
+
+/* The legend swatch is drawn as the area's fill + a line, and the line gets the series' line style (so series can be told apart by line style even in themes where colors overlap) */
+.rgu-area-chart__swatch {
+  display: inline-block;
+  flex: none;
+  box-sizing: border-box;
+  width: calc(var(--rgu-space-3) * 2);
+  height: var(--rgu-space-3);
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  overflow: hidden;
+}
+
+.rgu-area-chart__swatch-fill {
+  fill: var(--rgu-chart-series-color);
+  fill-opacity: var(--rgu-chart-fill-opacity);
+  stroke: none;
+}
+
+.rgu-area-chart__swatch-line {
+  fill: none;
+  stroke: var(--rgu-chart-series-color);
+  stroke-width: var(--rgu-chart-line-width);
+  stroke-dasharray: var(--rgu-chart-series-dash);
+}
+
+.rgu-area-chart__readout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rgu-space-1) var(--rgu-space-3);
+  min-height: var(--rgu-line-height);
+}
+
+.rgu-area-chart__readout-label {
+  color: var(--rgu-color-accent);
+}
+
+.rgu-area-chart--disabled {
+  color: var(--rgu-color-disabled-text);
+}
+
+.rgu-area-chart--disabled .rgu-area-chart__plot {
+  cursor: default;
+  background: var(--rgu-color-disabled-bg);
+  border-color: var(--rgu-color-disabled-text);
+}
+
+.rgu-area-chart--disabled .rgu-area-chart__svg {
+  opacity: 0.5;
+}

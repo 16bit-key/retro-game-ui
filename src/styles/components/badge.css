@@ -1,0 +1,35 @@
+.rgu-badge {
+  display: inline-block;
+  box-sizing: border-box;
+  padding: var(--rgu-space-1) var(--rgu-space-2);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  border-radius: var(--rgu-radius);
+}
+
+.rgu-badge--normal {
+  background: var(--rgu-color-bg-alt);
+  color: var(--rgu-color-text);
+}
+
+.rgu-badge--accent {
+  background: var(--rgu-color-accent);
+  color: var(--rgu-color-accent-text);
+}
+
+.rgu-badge--success {
+  background: var(--rgu-color-success);
+  color: var(--rgu-color-accent-text);
+}
+
+.rgu-badge--warning {
+  background: var(--rgu-color-warning);
+  color: var(--rgu-color-accent-text);
+}
+
+.rgu-badge--danger {
+  background: var(--rgu-color-danger);
+  color: var(--rgu-color-accent-text);
+}

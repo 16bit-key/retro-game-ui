@@ -1,0 +1,42 @@
+.rgu-slide-window {
+  position: relative;
+  overflow: hidden;
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+}
+
+/* Enters from the side depending on the advance direction. The duration is a token */
+.rgu-slide-window__pane[data-direction='forward'] {
+  animation: rgu-slide-in-forward var(--rgu-slide-duration) ease-out;
+}
+
+.rgu-slide-window__pane[data-direction='backward'] {
+  animation: rgu-slide-in-backward var(--rgu-slide-duration) ease-out;
+}
+
+@keyframes rgu-slide-in-forward {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes rgu-slide-in-backward {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rgu-slide-window__pane {
+    animation: none;
+  }
+}

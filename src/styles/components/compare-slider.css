@@ -1,0 +1,44 @@
+/* The back content is laid across the whole area, and the front content is overlaid, clipped at the divider. The component supplies the divider position inline. */
+.rgu-compare-slider {
+  position: relative;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: var(--rgu-color-bg);
+  color: var(--rgu-color-text);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  border: var(--rgu-border-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+  touch-action: none;
+  cursor: ew-resize;
+  user-select: none;
+}
+
+.rgu-compare-slider__layer > img {
+  display: block;
+  width: 100%;
+}
+
+.rgu-compare-slider__before {
+  position: absolute;
+  inset: 0;
+  background: var(--rgu-color-bg);
+}
+
+.rgu-compare-slider__handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  box-sizing: border-box;
+  width: var(--rgu-space-2);
+  transform: translateX(-50%);
+  background: var(--rgu-slider-thumb);
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+}
+
+.rgu-compare-slider__handle:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}

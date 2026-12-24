@@ -1,0 +1,106 @@
+/* Shared base of Cascader / TreeSelect (a toggle trigger + a panel that opens as an overlay) */
+.rgu-picker {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--rgu-space-1);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+}
+
+.rgu-picker__label {
+  color: var(--rgu-color-text);
+}
+
+.rgu-picker__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--rgu-space-2);
+  box-sizing: border-box;
+  padding: var(--rgu-space-1) var(--rgu-space-2);
+  background: var(--rgu-color-popup-bg);
+  color: var(--rgu-color-text);
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: inherit;
+  text-align: left;
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+  cursor: pointer;
+}
+
+/* Open/close indicator. Borrows the theme's "next" symbol */
+.rgu-picker__trigger::after {
+  content: var(--rgu-dialog-next-content);
+  flex: none;
+}
+
+.rgu-picker__trigger:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}
+
+.rgu-picker__trigger:disabled {
+  background: var(--rgu-color-disabled-bg);
+  color: var(--rgu-color-disabled-text);
+  border-color: var(--rgu-color-disabled-text);
+  cursor: not-allowed;
+}
+
+.rgu-picker__value[data-placeholder] {
+  color: var(--rgu-color-text-muted);
+}
+
+.rgu-picker__panel {
+  /* Clip on the border side so the background of an edge item (highlight) does not stick out past the panel's rounded corners */
+  overflow: hidden;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 1;
+  box-sizing: border-box;
+  margin: var(--rgu-space-1) 0 0;
+  padding: 0;
+  background: var(--rgu-color-popup-bg);
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+  box-shadow: var(--rgu-shadow);
+}
+
+/* Item: when highlighted, show the cursor symbol on the left (same mechanism as Menu and the suggestion list) */
+.rgu-picker__item {
+  position: relative;
+  cursor: pointer;
+}
+
+.rgu-picker__item::before {
+  content: var(--rgu-cursor-content);
+  position: absolute;
+  left: var(--rgu-space-1);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--rgu-cursor-color);
+  visibility: hidden;
+}
+
+.rgu-picker__item[data-active] {
+  background: var(--rgu-color-bg-alt);
+}
+
+.rgu-picker__item[data-active]::before {
+  visibility: visible;
+}
+
+.rgu-picker__item[aria-selected='true'] {
+  color: var(--rgu-color-accent);
+}
+
+.rgu-picker__item[aria-disabled='true'] {
+  color: var(--rgu-color-disabled-text);
+  cursor: not-allowed;
+}

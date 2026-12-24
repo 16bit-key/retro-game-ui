@@ -1,0 +1,33 @@
+/* Load order: @after picker-core.css (load after it to keep the priority of rules that may overlap on the same element) */
+/* Panel that lays out levels (columns) horizontally. The parts shared by the trigger and items are in picker-core.css. */
+.rgu-cascader__panel {
+  display: flex;
+  align-items: stretch;
+}
+
+.rgu-cascader__column {
+  box-sizing: border-box;
+  min-width: calc(var(--rgu-space-3) * 8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rgu-cascader__column + .rgu-cascader__column {
+  border-left: var(--rgu-border-inner-width) solid var(--rgu-border-inner-color);
+}
+
+.rgu-cascader__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--rgu-space-2);
+  padding: var(--rgu-space-1) var(--rgu-space-3) var(--rgu-space-1) calc(var(--rgu-space-3) + var(--rgu-space-2));
+}
+
+/* Indicator for an item that has a next level */
+.rgu-cascader__item[aria-haspopup]::after {
+  content: var(--rgu-cursor-content);
+  flex: none;
+  color: var(--rgu-color-text-muted);
+}

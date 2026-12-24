@@ -1,0 +1,84 @@
+/* Month-view calendar (display component). DatePicker uses the same heading and grid style */
+.rgu-calendar {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--rgu-space-2);
+  box-sizing: border-box;
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+}
+
+.rgu-calendar__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--rgu-space-2);
+}
+
+.rgu-calendar__title {
+  flex: 1;
+  text-align: center;
+}
+
+.rgu-calendar__nav {
+  box-sizing: border-box;
+  padding: var(--rgu-space-1) var(--rgu-space-2);
+  background: var(--rgu-color-bg);
+  color: var(--rgu-color-text);
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+  cursor: pointer;
+}
+
+.rgu-calendar__nav:hover:not(:disabled) {
+  background: var(--rgu-color-bg-alt);
+}
+
+.rgu-calendar__nav:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}
+
+.rgu-calendar__nav:disabled {
+  background: var(--rgu-color-disabled-bg);
+  color: var(--rgu-color-disabled-text);
+  border-color: var(--rgu-color-disabled-text);
+  cursor: not-allowed;
+}
+
+.rgu-calendar__grid {
+  border-collapse: separate;
+  border-spacing: var(--rgu-space-1);
+  table-layout: fixed;
+}
+
+.rgu-calendar__weekday {
+  padding: var(--rgu-space-1);
+  color: var(--rgu-color-text-muted);
+  font-weight: inherit;
+  text-align: center;
+}
+
+.rgu-calendar__cell {
+  box-sizing: border-box;
+  padding: var(--rgu-space-1);
+  text-align: center;
+  vertical-align: top;
+  border: var(--rgu-border-inner-width) solid transparent;
+  border-radius: var(--rgu-radius);
+}
+
+.rgu-calendar__cell[data-outside='true'] {
+  color: var(--rgu-color-text-muted);
+}
+
+/* Today is shown with an inner border (a cue separate from the selection fill) */
+.rgu-calendar__cell[data-today='true'] {
+  border-color: var(--rgu-border-color);
+}

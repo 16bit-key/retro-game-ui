@@ -1,0 +1,90 @@
+/* Series colors are --rgu-chart-1 to 6. Sector boundaries are told apart by outlines (readable even in themes with few levels) */
+.rgu-pie {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rgu-space-3);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+}
+
+.rgu-pie__chart {
+  flex: none;
+  width: calc(var(--rgu-space-3) * 8);
+  height: calc(var(--rgu-space-3) * 8);
+}
+
+.rgu-pie__slice {
+  stroke: var(--rgu-border-color);
+  stroke-width: var(--rgu-border-inner-width);
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.rgu-pie__empty {
+  fill: var(--rgu-color-bg-alt);
+  stroke: var(--rgu-border-color);
+  stroke-width: var(--rgu-border-inner-width);
+  vector-effect: non-scaling-stroke;
+}
+
+.rgu-pie__legend {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rgu-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rgu-pie__legend-item {
+  display: flex;
+  align-items: center;
+  gap: var(--rgu-space-2);
+}
+
+.rgu-pie__swatch {
+  flex: none;
+  box-sizing: border-box;
+  width: var(--rgu-space-3);
+  height: var(--rgu-space-3);
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+}
+
+.rgu-pie__legend-value {
+  margin-left: auto;
+  padding-left: var(--rgu-space-2);
+  color: var(--rgu-color-text-muted);
+}
+
+.rgu-pie__slice--1 {
+  fill: var(--rgu-chart-1);
+  background: var(--rgu-chart-1);
+}
+
+.rgu-pie__slice--2 {
+  fill: var(--rgu-chart-2);
+  background: var(--rgu-chart-2);
+}
+
+.rgu-pie__slice--3 {
+  fill: var(--rgu-chart-3);
+  background: var(--rgu-chart-3);
+}
+
+.rgu-pie__slice--4 {
+  fill: var(--rgu-chart-4);
+  background: var(--rgu-chart-4);
+}
+
+.rgu-pie__slice--5 {
+  fill: var(--rgu-chart-5);
+  background: var(--rgu-chart-5);
+}
+
+.rgu-pie__slice--6 {
+  fill: var(--rgu-chart-6);
+  background: var(--rgu-chart-6);
+}

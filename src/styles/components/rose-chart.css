@@ -1,0 +1,38 @@
+/* The size can be overridden with width / height (or className). Sector colors cycle through 4 colors */
+.rgu-rose-chart {
+  display: inline-block;
+  width: calc(var(--rgu-space-3) * 10);
+  height: calc(var(--rgu-space-3) * 10);
+  vertical-align: middle;
+}
+
+.rgu-rose-chart__grid {
+  fill: none;
+  stroke: var(--rgu-color-text-muted);
+  stroke-width: var(--rgu-border-inner-width);
+  stroke-dasharray: var(--rgu-space-1);
+  vector-effect: non-scaling-stroke;
+}
+
+.rgu-rose-chart__sector {
+  stroke: var(--rgu-border-color);
+  stroke-width: var(--rgu-border-inner-width);
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.rgu-rose-chart__sector--0 {
+  fill: var(--rgu-color-accent);
+}
+
+.rgu-rose-chart__sector--1 {
+  fill: var(--rgu-gauge-fill);
+}
+
+.rgu-rose-chart__sector--2 {
+  fill: var(--rgu-gauge-fill-warning);
+}
+
+.rgu-rose-chart__sector--3 {
+  fill: var(--rgu-gauge-fill-danger);
+}

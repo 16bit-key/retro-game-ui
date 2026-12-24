@@ -1,0 +1,119 @@
+/* Load order: @after input.css textarea.css (load after these to keep the precedence of rules that can overlap on the same element) */
+/* Common foundation of Autocomplete / Combobox / MultiSelect (input frame + option list) */
+.rgu-combo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--rgu-space-1);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+}
+
+.rgu-combo__label {
+  color: var(--rgu-color-text);
+}
+
+.rgu-combo__field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--rgu-space-1);
+  box-sizing: border-box;
+  padding: var(--rgu-space-1) var(--rgu-space-2);
+  background: var(--rgu-color-popup-bg);
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+}
+
+.rgu-combo__field:focus-within {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}
+
+.rgu-combo__field[data-disabled] {
+  background: var(--rgu-color-disabled-bg);
+  border-color: var(--rgu-color-disabled-text);
+  cursor: not-allowed;
+}
+
+.rgu-combo__input {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--rgu-color-text);
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: inherit;
+  border: 0;
+  outline: 0;
+}
+
+.rgu-combo__input:disabled {
+  color: var(--rgu-color-disabled-text);
+  cursor: not-allowed;
+}
+
+/* Option list: opens overlapping directly below the input frame */
+.rgu-combo__list,
+.rgu-combo__empty {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  box-sizing: border-box;
+  margin: var(--rgu-space-1) 0 0;
+  padding: 0;
+  list-style: none;
+  /* Clip at the frame so the background (highlight) of the first / last option does not stick out of the frame's rounded corners */
+  overflow: hidden;
+  background: var(--rgu-color-popup-bg);
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+  box-shadow: var(--rgu-shadow);
+}
+
+.rgu-combo__empty {
+  padding: var(--rgu-space-1) var(--rgu-space-2);
+  color: var(--rgu-color-text-muted);
+}
+
+.rgu-combo__option {
+  position: relative;
+  padding: var(--rgu-space-1) var(--rgu-space-3) var(--rgu-space-1) calc(var(--rgu-space-3) + var(--rgu-space-2));
+  cursor: pointer;
+}
+
+/* Cursor-like presentation: shows a symbol to the left of the highlighted option (same mechanism as Menu) */
+.rgu-combo__option::before {
+  content: var(--rgu-cursor-content);
+  position: absolute;
+  left: var(--rgu-space-1);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--rgu-cursor-color);
+  visibility: hidden;
+}
+
+.rgu-combo__option[data-active] {
+  background: var(--rgu-color-bg-alt);
+}
+
+.rgu-combo__option[data-active]::before {
+  visibility: visible;
+}
+
+/* Selected is distinguished by text color (separate from the symbol) */
+.rgu-combo__option[aria-selected='true'] {
+  color: var(--rgu-color-accent);
+}
+
+.rgu-combo__option[aria-disabled='true'] {
+  color: var(--rgu-color-disabled-text);
+  cursor: not-allowed;
+}

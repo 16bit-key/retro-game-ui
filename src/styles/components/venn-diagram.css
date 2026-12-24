@@ -1,0 +1,83 @@
+.rgu-venn {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: calc(var(--rgu-space-3) * 20);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+}
+
+.rgu-venn__svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  overflow: visible;
+}
+
+.rgu-venn__shape {
+  stroke: var(--rgu-border-color);
+  stroke-width: var(--rgu-border-inner-width);
+}
+
+.rgu-venn__shape--set {
+  fill: var(--rgu-venn-fill-1);
+}
+
+.rgu-venn [data-set='2'] .rgu-venn__shape--set {
+  fill: var(--rgu-venn-fill-2);
+}
+
+.rgu-venn [data-set='3'] .rgu-venn__shape--set {
+  fill: var(--rgu-venn-fill-3);
+}
+
+.rgu-venn__shape--overlap {
+  fill: var(--rgu-venn-overlap-fill);
+}
+
+.rgu-venn__text {
+  fill: currentcolor;
+  font-size: inherit;
+  pointer-events: none;
+  user-select: none;
+}
+
+.rgu-venn__text--set {
+  font-weight: bold;
+}
+
+.rgu-venn__region--selectable {
+  cursor: pointer;
+  outline: none;
+}
+
+.rgu-venn__region--selectable:hover .rgu-venn__shape {
+  stroke: var(--rgu-color-accent);
+}
+
+.rgu-venn__region--selectable:focus-visible .rgu-venn__shape {
+  stroke: var(--rgu-color-accent);
+  stroke-width: var(--rgu-border-width);
+}
+
+.rgu-venn__region[data-selected] .rgu-venn__shape {
+  fill: var(--rgu-venn-selected-fill);
+  stroke: var(--rgu-color-accent);
+  stroke-width: var(--rgu-border-width);
+}
+
+.rgu-venn[data-disabled] .rgu-venn__region--selectable {
+  cursor: default;
+}
+
+.rgu-venn[data-disabled] .rgu-venn__shape {
+  fill: var(--rgu-color-disabled-bg);
+  stroke: var(--rgu-color-disabled-text);
+}
+
+.rgu-venn[data-disabled] .rgu-venn__text {
+  fill: var(--rgu-color-disabled-text);
+}

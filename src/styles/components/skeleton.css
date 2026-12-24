@@ -1,0 +1,49 @@
+.rgu-skeleton {
+  display: block;
+  box-sizing: border-box;
+  background: var(--rgu-skeleton-color);
+  border-radius: var(--rgu-radius);
+}
+
+.rgu-skeleton--rect {
+  width: 100%;
+  height: var(--rgu-font-size);
+}
+
+.rgu-skeleton--circle {
+  width: var(--rgu-spinner-size);
+  height: var(--rgu-spinner-size);
+  border-radius: 50%;
+}
+
+/* For the line shape, the outer frame has no background and each line is filled */
+.rgu-skeleton--text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rgu-space-1);
+  width: 100%;
+  background: transparent;
+  border-radius: 0;
+}
+
+.rgu-skeleton__line {
+  display: block;
+  height: var(--rgu-font-size);
+  background: var(--rgu-skeleton-color);
+  border-radius: var(--rgu-radius);
+}
+
+.rgu-skeleton__line--last {
+  width: 60%;
+}
+
+.rgu-skeleton--animated:not(.rgu-skeleton--text),
+.rgu-skeleton--animated .rgu-skeleton__line {
+  animation: rgu-skeleton-pulse var(--rgu-skeleton-duration) var(--rgu-skeleton-timing) infinite;
+}
+
+@keyframes rgu-skeleton-pulse {
+  50% {
+    opacity: 0.4;
+  }
+}

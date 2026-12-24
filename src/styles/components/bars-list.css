@@ -1,0 +1,51 @@
+.rgu-bars-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rgu-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+}
+
+.rgu-bars-list__item {
+  display: flex;
+  align-items: center;
+  gap: var(--rgu-space-2);
+}
+
+.rgu-bars-list__name {
+  flex: none;
+}
+
+.rgu-bars-list__track {
+  flex: 1;
+  box-sizing: border-box;
+  height: var(--rgu-space-3);
+  overflow: hidden;
+  background: var(--rgu-gauge-track);
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+}
+
+.rgu-bars-list__fill {
+  height: 100%;
+  background: var(--rgu-gauge-fill);
+}
+
+.rgu-bars-list__item--warning .rgu-bars-list__fill {
+  background: var(--rgu-gauge-fill-warning);
+}
+
+.rgu-bars-list__item--danger .rgu-bars-list__fill {
+  background: var(--rgu-gauge-fill-danger);
+}
+
+.rgu-bars-list__value {
+  flex: none;
+  color: var(--rgu-color-accent);
+}

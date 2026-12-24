@@ -1,0 +1,109 @@
+/* Load order: @after input.css (load after it to keep the priority of rules that may overlap on the same element) */
+/* Conversation log. Messages are speech bubbles (thick border + inner line of a double border); alignment and band color change per speaker. */
+.rgu-chat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rgu-space-3);
+  box-sizing: border-box;
+  padding: var(--rgu-space-2);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+}
+
+.rgu-chat-message {
+  --rgu-chat-tone: var(--rgu-color-accent);
+  display: flex;
+  flex-direction: column;
+  gap: var(--rgu-space-1);
+  align-self: flex-start;
+  max-width: 80%;
+}
+
+.rgu-chat-message--self {
+  --rgu-chat-tone: var(--rgu-color-success);
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.rgu-chat-message--system {
+  --rgu-chat-tone: var(--rgu-color-warning);
+  align-self: center;
+  align-items: center;
+  max-width: 100%;
+}
+
+.rgu-chat-message__meta {
+  display: flex;
+  gap: var(--rgu-space-2);
+  margin: 0;
+  color: var(--rgu-color-text-muted);
+}
+
+.rgu-chat-message__author {
+  color: var(--rgu-chat-tone);
+}
+
+.rgu-chat-message__bubble {
+  box-sizing: border-box;
+  padding: var(--rgu-space-2) var(--rgu-space-3);
+  background: var(--rgu-color-bg);
+  color: var(--rgu-color-text);
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+  /* Show a tone-colored band at the speaker's edge (thickness derived from the border token) */
+  box-shadow: inset calc(var(--rgu-border-width) * 2) 0 0 0 var(--rgu-chat-tone);
+  padding-left: calc(var(--rgu-space-3) + var(--rgu-border-width) * 2);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.rgu-chat-message--self .rgu-chat-message__bubble {
+  background: var(--rgu-color-bg-alt);
+}
+
+.rgu-chat-message--system .rgu-chat-message__bubble {
+  background: transparent;
+  color: var(--rgu-color-text-muted);
+}
+
+.rgu-chat-message__caret::after {
+  content: var(--rgu-cursor-content);
+  color: var(--rgu-cursor-color);
+  animation: rgu-chat-blink var(--rgu-dialog-next-blink-duration) step-end infinite;
+}
+
+@keyframes rgu-chat-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Input area. The field shares the Input style (rgu-input__field) and the send button shares the Button style. */
+.rgu-chat-input {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--rgu-space-2);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+}
+
+.rgu-chat-input__field {
+  flex: 1;
+  min-width: 0;
+  resize: vertical;
+}
+
+.rgu-chat-input__actions {
+  display: flex;
+  gap: var(--rgu-space-1);
+}
+
+.rgu-chat-input__send {
+  flex: none;
+}

@@ -1,0 +1,96 @@
+/* Load order: @after status-panel.css (load after it to keep the priority of rules that may overlap on the same element) */
+/* Party list. The selection style (cursor symbol, background color, focus line) matches Menu. The bar + number is shared with status-panel.css. */
+.rgu-party-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+}
+
+.rgu-party-list:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}
+
+.rgu-party-list__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas:
+    'icon name level'
+    'icon hp hp'
+    'icon chips chips';
+  align-items: center;
+  column-gap: var(--rgu-space-2);
+  box-sizing: border-box;
+  padding: var(--rgu-space-1) var(--rgu-space-3) var(--rgu-space-1) calc(var(--rgu-space-3) + var(--rgu-space-2));
+  cursor: pointer;
+}
+
+.rgu-party-list__row + .rgu-party-list__row {
+  border-top: var(--rgu-border-inner-width) solid var(--rgu-color-bg-alt);
+}
+
+/* Cursor-like presentation: show a symbol character on the left (same mechanism as Menu) */
+.rgu-party-list__row::before {
+  content: var(--rgu-cursor-content);
+  position: absolute;
+  left: var(--rgu-space-1);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--rgu-cursor-color);
+  visibility: hidden;
+}
+
+.rgu-party-list__row[aria-selected='true'] {
+  background: var(--rgu-color-bg-alt);
+}
+
+.rgu-party-list__row[aria-selected='true']::before,
+.rgu-party-list__row:hover:not([aria-disabled='true'])::before {
+  visibility: visible;
+}
+
+.rgu-party-list__row:hover:not([aria-disabled='true']) {
+  background: var(--rgu-color-bg-alt);
+}
+
+.rgu-party-list__row[aria-disabled='true'] {
+  color: var(--rgu-color-disabled-text);
+  cursor: not-allowed;
+}
+
+.rgu-party-list__row[aria-disabled='true'][aria-selected='true']::before {
+  visibility: hidden;
+}
+
+.rgu-party-list__icon {
+  grid-area: icon;
+  display: inline-flex;
+  align-items: center;
+}
+
+.rgu-party-list__name {
+  grid-area: name;
+  min-width: 0;
+}
+
+.rgu-party-list__level {
+  grid-area: level;
+  color: var(--rgu-color-text-muted);
+}
+
+.rgu-party-list__hp {
+  grid-area: hp;
+  min-width: 0;
+}
+
+.rgu-party-list__row > .rgu-status-chips {
+  grid-area: chips;
+}

@@ -1,5 +1,9 @@
 # retro-game-ui
 
+[![npm version](https://img.shields.io/npm/v/retro-game-ui.svg)](https://www.npmjs.com/package/retro-game-ui)
+[![license: MIT](https://img.shields.io/npm/l/retro-game-ui.svg)](https://github.com/16bit-key/retro-game-ui/blob/main/LICENSE)
+[![CI](https://github.com/16bit-key/retro-game-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/16bit-key/retro-game-ui/actions/workflows/ci.yml)
+
 [日本語版 README](README.ja.md)
 
 <p align="center">

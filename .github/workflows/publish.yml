@@ -50,4 +50,5 @@ jobs:
       - name: Create the GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes "Published to npm: https://www.npmjs.com/package/retro-game-ui" --verify-tag
+        run: |
+          gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes "Published to npm: https://www.npmjs.com/package/retro-game-ui" --verify-tag

@@ -1,0 +1,53 @@
+name: Publish
+
+# Tag-triggered npm publish.
+#
+# Publishing is restricted to the repository owner three ways:
+#   1. A ruleset limits creation of `v*` tags to the owner.
+#   2. This job runs in the `release` environment, which requires the
+#      owner's approval before it starts.
+#   3. npm trusted publishing binds the package to this workflow and the
+#      `release` environment only.
+#
+# Note: npm trusted publishing can only be configured after the package
+# exists, so the very first publish is done manually (with 2FA) and the
+# trusted publisher is registered afterwards. Until that registration is
+# in place, the publish step below cannot succeed.
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write # for creating the GitHub Release
+  id-token: write # for npm provenance / trusted publishing
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: release
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          registry-url: 'https://registry.npmjs.org'
+      - name: Use a recent npm (required for trusted publishing)
+        run: npm install -g npm@latest
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm test
+      - name: Check the tag matches the package version
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if [ "$GITHUB_REF_NAME" != "v$VERSION" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match package version v$VERSION" >&2
+            exit 1
+          fi
+      - run: npm publish --provenance --access public
+      - name: Create the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes "Published to npm: https://www.npmjs.com/package/retro-game-ui" --verify-tag

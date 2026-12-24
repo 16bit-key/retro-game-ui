@@ -1,0 +1,137 @@
+/* Composite chart. Bars, lines and areas are overlaid on a thick-border window background.
+   Series colors are assigned to the existing semantic color tokens using the same names as ChartTone in Chart (accent / success / warning / danger / muted).
+   Known limitation: with many categories the x-axis labels overlap (thinning and wrapping are not supported). */
+.rgu-composite-chart {
+  --rgu-cc-tone: var(--rgu-color-accent);
+  box-sizing: border-box;
+  padding: var(--rgu-space-2);
+  background: var(--rgu-color-bg);
+  color: var(--rgu-color-text);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  border: var(--rgu-border-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+}
+
+.rgu-composite-chart__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.rgu-composite-chart__grid {
+  stroke: var(--rgu-color-bg-alt);
+  stroke-width: var(--rgu-border-inner-width);
+}
+
+.rgu-composite-chart__axis {
+  stroke: var(--rgu-border-color);
+  stroke-width: var(--rgu-border-inner-width);
+}
+
+.rgu-composite-chart__label {
+  fill: var(--rgu-color-text-muted);
+  font-family: inherit;
+  font-size: var(--rgu-font-size);
+}
+
+.rgu-composite-chart__s--accent {
+  --rgu-cc-tone: var(--rgu-color-accent);
+}
+
+.rgu-composite-chart__s--success {
+  --rgu-cc-tone: var(--rgu-color-success);
+}
+
+.rgu-composite-chart__s--warning {
+  --rgu-cc-tone: var(--rgu-color-warning);
+}
+
+.rgu-composite-chart__s--danger {
+  --rgu-cc-tone: var(--rgu-color-danger);
+}
+
+.rgu-composite-chart__s--muted {
+  --rgu-cc-tone: var(--rgu-color-text-muted);
+}
+
+.rgu-composite-chart__bar {
+  fill: var(--rgu-cc-tone);
+  stroke: var(--rgu-border-color);
+  stroke-width: var(--rgu-border-inner-width);
+}
+
+.rgu-composite-chart__area {
+  fill: var(--rgu-cc-tone);
+  fill-opacity: 0.35;
+  stroke: none;
+}
+
+.rgu-composite-chart__line {
+  fill: none;
+  stroke: var(--rgu-cc-tone);
+  stroke-width: var(--rgu-border-inner-width);
+  stroke-linejoin: miter;
+}
+
+.rgu-composite-chart__point {
+  fill: var(--rgu-color-bg);
+  stroke: var(--rgu-cc-tone);
+  stroke-width: var(--rgu-border-inner-width);
+}
+
+.rgu-composite-chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rgu-space-2);
+  margin: var(--rgu-space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rgu-composite-chart__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rgu-space-1);
+  padding: var(--rgu-space-1) var(--rgu-space-2);
+  background: var(--rgu-color-bg);
+  color: var(--rgu-color-text);
+  font: inherit;
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+  cursor: pointer;
+}
+
+.rgu-composite-chart__swatch {
+  width: var(--rgu-space-3);
+  height: var(--rgu-space-2);
+  background: var(--rgu-cc-tone);
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+}
+
+.rgu-composite-chart__legend-item[aria-pressed='false'] {
+  color: var(--rgu-color-text-muted);
+  text-decoration: line-through;
+}
+
+.rgu-composite-chart__legend-item[aria-pressed='false'] .rgu-composite-chart__swatch {
+  background: transparent;
+}
+
+.rgu-composite-chart__legend-item:hover:not(:disabled) {
+  background: var(--rgu-color-bg-alt);
+}
+
+.rgu-composite-chart__legend-item:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}
+
+.rgu-composite-chart__legend-item:disabled {
+  background: var(--rgu-color-disabled-bg);
+  color: var(--rgu-color-disabled-text);
+  border-color: var(--rgu-color-disabled-text);
+  cursor: not-allowed;
+}

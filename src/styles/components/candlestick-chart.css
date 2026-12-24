@@ -1,0 +1,104 @@
+/* Load order: @after chart.css (load after it to keep the priority of rules that may overlap on the same element) */
+.rgu-candlestick {
+  display: inline-block;
+  max-width: 100%;
+  box-sizing: border-box;
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+}
+
+.rgu-candlestick__plot {
+  position: relative;
+  box-sizing: border-box;
+  background: var(--rgu-color-bg);
+  border: var(--rgu-border-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+}
+
+.rgu-candlestick__plot:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: calc(var(--rgu-border-inner-width) * -1);
+}
+
+.rgu-candlestick__svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.rgu-candlestick__grid {
+  stroke: var(--rgu-chart-grid);
+  stroke-opacity: var(--rgu-chart-grid-opacity);
+  stroke-width: var(--rgu-border-inner-width);
+}
+
+.rgu-candlestick__tick {
+  fill: var(--rgu-color-text);
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.rgu-candlestick__hit {
+  fill: transparent;
+  cursor: pointer;
+}
+
+.rgu-candlestick__wick {
+  stroke: var(--rgu-border-color);
+  stroke-width: var(--rgu-border-inner-width);
+}
+
+.rgu-candlestick__body {
+  stroke: var(--rgu-border-color);
+  stroke-width: var(--rgu-border-inner-width);
+}
+
+.rgu-candlestick__candle--up .rgu-candlestick__body {
+  fill: var(--rgu-chart-up);
+}
+
+.rgu-candlestick__candle--down .rgu-candlestick__body {
+  fill: var(--rgu-chart-down);
+}
+
+.rgu-candlestick__candle--selected .rgu-candlestick__hit {
+  fill: var(--rgu-chart-grid);
+  fill-opacity: var(--rgu-chart-grid-opacity);
+  stroke: var(--rgu-color-accent);
+  stroke-width: var(--rgu-border-inner-width);
+}
+
+/* Option list for assistive technology. Visually hidden but kept in the accessibility tree. */
+.rgu-candlestick__options {
+  position: absolute;
+  width: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+}
+
+.rgu-candlestick__readout {
+  min-height: var(--rgu-line-height);
+  margin-top: var(--rgu-space-1);
+}
+
+.rgu-candlestick--disabled {
+  color: var(--rgu-color-disabled-text);
+}
+
+.rgu-candlestick--disabled .rgu-candlestick__tick {
+  fill: var(--rgu-color-disabled-text);
+}
+
+.rgu-candlestick--disabled .rgu-candlestick__body {
+  fill: var(--rgu-color-disabled-bg);
+}
+
+.rgu-candlestick--disabled .rgu-candlestick__hit {
+  cursor: not-allowed;
+}

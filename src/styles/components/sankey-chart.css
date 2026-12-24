@@ -1,0 +1,75 @@
+.rgu-sankey {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+}
+
+.rgu-sankey__link {
+  stroke: var(--rgu-sankey-link);
+  stroke-opacity: var(--rgu-sankey-link-opacity);
+}
+
+.rgu-sankey__link--success {
+  stroke: var(--rgu-color-success);
+}
+
+.rgu-sankey__link--warning {
+  stroke: var(--rgu-color-warning);
+}
+
+.rgu-sankey__link--danger {
+  stroke: var(--rgu-color-danger);
+}
+
+.rgu-sankey__link--active {
+  stroke-opacity: var(--rgu-sankey-link-opacity-active);
+}
+
+.rgu-sankey__link--dim {
+  stroke-opacity: var(--rgu-sankey-link-opacity-dim);
+}
+
+.rgu-sankey__node {
+  cursor: pointer;
+  outline: none;
+}
+
+.rgu-sankey__node-rect {
+  fill: var(--rgu-sankey-node);
+  stroke: var(--rgu-border-color);
+  stroke-width: var(--rgu-border-inner-width);
+}
+
+.rgu-sankey__node--selected .rgu-sankey__node-rect {
+  fill: var(--rgu-color-accent);
+}
+
+.rgu-sankey__node:focus-visible .rgu-sankey__node-rect {
+  stroke: var(--rgu-color-accent);
+  stroke-width: var(--rgu-border-width);
+}
+
+.rgu-sankey__label {
+  fill: var(--rgu-color-text);
+  stroke: var(--rgu-color-bg);
+  stroke-width: calc(var(--rgu-border-inner-width) * 3);
+  paint-order: stroke;
+  pointer-events: none;
+}
+
+.rgu-sankey--disabled .rgu-sankey__node {
+  cursor: default;
+}
+
+.rgu-sankey--disabled .rgu-sankey__node-rect {
+  fill: var(--rgu-color-disabled-bg);
+}
+
+.rgu-sankey--disabled .rgu-sankey__label {
+  fill: var(--rgu-color-disabled-text);
+}

@@ -1,0 +1,50 @@
+/* Virtual scroll. The overall height is reserved with an inline dimension, and only the visible items are placed with absolute positioning. */
+.rgu-virtualscroll {
+  box-sizing: border-box;
+  overflow-y: auto;
+  background: var(--rgu-color-bg);
+  color: var(--rgu-color-text);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-inner-color);
+  border-radius: var(--rgu-radius);
+  scrollbar-color: var(--rgu-scroll-thumb) var(--rgu-scroll-track);
+}
+
+.rgu-virtualscroll:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}
+
+.rgu-virtualscroll::-webkit-scrollbar {
+  width: var(--rgu-space-2);
+}
+
+.rgu-virtualscroll::-webkit-scrollbar-track {
+  background: var(--rgu-scroll-track);
+}
+
+.rgu-virtualscroll::-webkit-scrollbar-thumb {
+  background: var(--rgu-scroll-thumb);
+  border-radius: var(--rgu-radius);
+}
+
+.rgu-virtualscroll__list {
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
+
+.rgu-virtualscroll__item {
+  position: absolute;
+  left: 0;
+  right: 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--rgu-space-2);
+  overflow: hidden;
+  border-bottom: var(--rgu-border-inner-width) solid var(--rgu-color-bg-alt);
+}

@@ -1,0 +1,39 @@
+/* Load order: @after combo-core.css (load after it to keep the priority of rules that may overlap on the same element) */
+/* Chips that lay the selected values out inside the input field (an expression local to this component) */
+.rgu-multiselect__chips {
+  display: contents;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rgu-multiselect__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rgu-space-1);
+  padding: 0 var(--rgu-space-1);
+  background: var(--rgu-color-bg-alt);
+  color: var(--rgu-color-text);
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-inner-color);
+  border-radius: var(--rgu-radius);
+}
+
+.rgu-multiselect__remove {
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  border: 0;
+  cursor: pointer;
+}
+
+.rgu-multiselect__remove:hover:not(:disabled) {
+  color: var(--rgu-color-danger);
+}
+
+.rgu-multiselect__remove:disabled {
+  color: var(--rgu-color-disabled-text);
+  cursor: not-allowed;
+}

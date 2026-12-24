@@ -1,0 +1,84 @@
+{
+  "name": "retro-game-ui",
+  "version": "0.1.0",
+  "description": "React UI component library in the style of classic 8-bit and 16-bit console RPGs: chunky window frames, switchable themes, design tokens, and animated sprite icons.",
+  "keywords": [
+    "react",
+    "react-components",
+    "ui",
+    "components",
+    "component-library",
+    "retro",
+    "game-ui",
+    "rpg",
+    "design-tokens",
+    "css-variables",
+    "themes",
+    "sprite"
+  ],
+  "license": "MIT",
+  "author": "16bit-key",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/16bit-key/retro-game-ui.git"
+  },
+  "homepage": "https://16bit-key.github.io/retro-game-ui/",
+  "bugs": {
+    "url": "https://github.com/16bit-key/retro-game-ui/issues"
+  },
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./styles.css": "./dist/styles.css",
+    "./styles-core.css": "./dist/styles-core.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "generate": "node scripts/generate-registry.mjs",
+    "build": "rm -rf dist && tsup",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint ."
+  },
+  "peerDependencies": {
+    "react": "^18 || ^19",
+    "react-dom": "^18 || ^19"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "@testing-library/jest-dom": "^6.0.0",
+    "@testing-library/react": "^16.0.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "eslint": "^9.0.0",
+    "jsdom": "^31.3.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tsup": "^9.0.0",
+    "typescript": "^5.6.0",
+    "typescript-eslint": "^8.0.0",
+    "vitest": "^5.1.2"
+  }
+}

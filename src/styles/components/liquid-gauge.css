@@ -1,0 +1,93 @@
+.rgu-liquid {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--rgu-space-1);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+}
+
+.rgu-liquid__vessel {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--rgu-liquid-size);
+  height: var(--rgu-liquid-size);
+  overflow: hidden;
+  background: var(--rgu-gauge-track);
+  border: var(--rgu-border-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-liquid-radius);
+  box-shadow: inset 0 0 0 var(--rgu-border-inner-width) var(--rgu-border-inner-color);
+}
+
+.rgu-liquid__fill {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: var(--rgu-gauge-fill);
+}
+
+/* Wave surface: a staggered row of dots flows sideways (moved horizontally by one period so it repeats seamlessly) */
+.rgu-liquid__fill::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: var(--rgu-space-1);
+  background-image: linear-gradient(90deg, var(--rgu-gauge-fill) 50%, transparent 50%);
+  background-size: var(--rgu-space-3) 100%;
+  animation: rgu-liquid-wave var(--rgu-liquid-wave-duration) steps(4) infinite;
+}
+
+.rgu-liquid--warning .rgu-liquid__fill {
+  background: var(--rgu-gauge-fill-warning);
+}
+
+.rgu-liquid--warning .rgu-liquid__fill::before {
+  background-image: linear-gradient(90deg, var(--rgu-gauge-fill-warning) 50%, transparent 50%);
+}
+
+.rgu-liquid--danger .rgu-liquid__fill {
+  background: var(--rgu-gauge-fill-danger);
+}
+
+.rgu-liquid--danger .rgu-liquid__fill::before {
+  background-image: linear-gradient(90deg, var(--rgu-gauge-fill-danger) 50%, transparent 50%);
+}
+
+.rgu-liquid__value {
+  position: relative;
+  color: var(--rgu-color-text);
+  text-shadow:
+    var(--rgu-border-inner-width) 0 var(--rgu-color-bg),
+    calc(var(--rgu-border-inner-width) * -1) 0 var(--rgu-color-bg),
+    0 var(--rgu-border-inner-width) var(--rgu-color-bg),
+    0 calc(var(--rgu-border-inner-width) * -1) var(--rgu-color-bg);
+}
+
+.rgu-liquid__label {
+  text-align: center;
+}
+
+@keyframes rgu-liquid-wave {
+  from {
+    background-position-x: 0;
+  }
+
+  to {
+    background-position-x: var(--rgu-space-3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rgu-liquid__fill::before {
+    animation: none;
+  }
+}

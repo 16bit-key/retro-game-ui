@@ -1,0 +1,53 @@
+/* Display-only list. Items are separated by inner-border lines. It has no selection style (cursor symbol, background color). */
+.rgu-list {
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+}
+
+.rgu-list__heading {
+  padding: var(--rgu-space-1) var(--rgu-space-2);
+  background: var(--rgu-color-bg-alt);
+  color: var(--rgu-color-text-muted);
+  border-bottom: var(--rgu-border-inner-width) solid var(--rgu-border-inner-color);
+}
+
+.rgu-list__items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rgu-list__item {
+  display: flex;
+  align-items: center;
+  gap: var(--rgu-space-2);
+  padding: var(--rgu-space-1) var(--rgu-space-2);
+}
+
+.rgu-list__item + .rgu-list__item {
+  border-top: var(--rgu-border-inner-width) solid var(--rgu-color-bg-alt);
+}
+
+.rgu-list__prepend,
+.rgu-list__append {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+}
+
+.rgu-list__append {
+  margin-left: auto;
+}
+
+.rgu-list__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rgu-list__subtitle {
+  color: var(--rgu-color-text-muted);
+}

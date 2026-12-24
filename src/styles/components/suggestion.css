@@ -1,0 +1,24 @@
+/* Load order: @after combo-core.css (load after it to keep the priority of rules that may overlap on the same element) */
+/* The input field style is shared with Input (input.css) and the suggestion list with combo-core.css. This file only handles alignment and the arrangement of the supplementary text. */
+.rgu-suggestion {
+  position: relative;
+}
+
+.rgu-suggestion__field {
+  width: 100%;
+}
+
+.rgu-suggestion__option {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--rgu-space-3);
+}
+
+.rgu-suggestion__description {
+  color: var(--rgu-color-text-muted);
+}
+
+.rgu-suggestion__option[aria-disabled='true'] .rgu-suggestion__description {
+  color: var(--rgu-color-disabled-text);
+}

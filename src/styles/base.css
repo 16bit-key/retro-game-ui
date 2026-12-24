@@ -1,0 +1,97 @@
+/*
+ * Base layer
+ * Gives the theme's background color, text, and spacing to elements carrying the theme attribute (the theme root) and the plain HTML elements beneath them.
+ * Everything is scoped under [data-rgu-theme] and does not affect anything outside the theme's scope.
+ * Element-level rules are kept at specificity 0 with :where(), so component CSS and the consumer's CSS always win.
+ * Colors go through tokens, and dimensions use only relative units, 0, calc, and var (no hard-coded px; checked by tokens-usage.test.ts).
+ * To drop base, load styles-core.css instead of styles.css.
+ */
+
+/* Theme root: the background color and default text values for the whole screen */
+[data-rgu-theme] {
+  background: var(--rgu-color-canvas);
+  color: var(--rgu-color-text);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+}
+
+/* When the theme is applied to html: remove body spacing, and match the background color and scrollbar to the theme */
+html[data-rgu-theme] {
+  scrollbar-color: var(--rgu-scroll-thumb) var(--rgu-scroll-track);
+}
+
+html[data-rgu-theme] body {
+  margin: 0;
+  background: var(--rgu-color-canvas);
+}
+
+/* box-sizing for descendant elements */
+:where([data-rgu-theme]) :where(*, *::before, *::after) {
+  box-sizing: border-box;
+}
+
+/* Reset of spacing (specificity 0) */
+:where([data-rgu-theme]) :where(h1, h2, h3, h4, h5, h6, p, ul, ol, figure, blockquote, hr) {
+  margin: 0;
+  padding: 0;
+}
+
+/* Headings: fonts follow the theme tokens, and sizes use relative units */
+:where([data-rgu-theme]) :where(h1, h2, h3, h4, h5, h6) {
+  font-family: inherit;
+  font-weight: var(--rgu-font-weight);
+  line-height: 1.3;
+}
+
+:where([data-rgu-theme]) :where(h1) {
+  font-size: 1.6em;
+}
+
+:where([data-rgu-theme]) :where(h2) {
+  font-size: 1.35em;
+}
+
+:where([data-rgu-theme]) :where(h3) {
+  font-size: 1.15em;
+}
+
+:where([data-rgu-theme]) :where(h4, h5, h6) {
+  font-size: 1em;
+}
+
+/* Lists */
+:where([data-rgu-theme]) :where(ul, ol) {
+  padding-left: var(--rgu-space-3);
+}
+
+/* Links */
+:where([data-rgu-theme]) :where(a) {
+  color: var(--rgu-color-accent);
+  text-decoration: none;
+}
+
+:where([data-rgu-theme]) :where(a:hover) {
+  text-decoration: underline;
+}
+
+/* Divider: drawn with the inner border token */
+:where([data-rgu-theme]) :where(hr) {
+  height: 0;
+  border: 0;
+  border-top: var(--rgu-border-inner-width) solid var(--rgu-border-inner-color);
+  margin: var(--rgu-space-3) 0;
+}
+
+/* Selection */
+:where([data-rgu-theme]) ::selection {
+  background: var(--rgu-color-accent);
+  color: var(--rgu-color-accent-text);
+}
+
+/* Focus ring (an individual setting on a component wins over this) */
+:where([data-rgu-theme]) :where(:focus-visible) {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: calc(var(--rgu-space-1) / 2);
+}

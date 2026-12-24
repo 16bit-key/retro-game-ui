@@ -1,0 +1,63 @@
+.rgu-button-group {
+  display: inline-flex;
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+}
+
+/* Joined while keeping the same look as Button. Borders of adjacent buttons overlap to look like a single line, and only the two ends have rounded corners */
+.rgu-button-group__item {
+  position: relative;
+  box-sizing: border-box;
+  margin: 0 0 0 calc(var(--rgu-border-inner-width) * -1);
+  padding: var(--rgu-space-1) var(--rgu-space-3);
+  background: var(--rgu-color-bg);
+  color: var(--rgu-color-text);
+  font: inherit;
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.rgu-button-group__item:first-child {
+  margin-left: 0;
+  border-top-left-radius: var(--rgu-radius);
+  border-bottom-left-radius: var(--rgu-radius);
+}
+
+.rgu-button-group__item:last-child {
+  border-top-right-radius: var(--rgu-radius);
+  border-bottom-right-radius: var(--rgu-radius);
+}
+
+.rgu-button-group__item:hover:not(:disabled):not([aria-pressed='true']) {
+  background: var(--rgu-color-bg-alt);
+}
+
+.rgu-button-group__item:active:not(:disabled) {
+  background: var(--rgu-color-accent);
+  color: var(--rgu-color-accent-text);
+}
+
+/* Pressed state for the selectable variant: inverted (accent background) */
+.rgu-button-group__item[aria-pressed='true'] {
+  z-index: 1;
+  background: var(--rgu-color-accent);
+  color: var(--rgu-color-accent-text);
+  border-color: var(--rgu-color-accent);
+}
+
+.rgu-button-group__item:focus-visible {
+  z-index: 2;
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}
+
+.rgu-button-group__item:disabled {
+  background: var(--rgu-color-disabled-bg);
+  color: var(--rgu-color-disabled-text);
+  border-color: var(--rgu-color-disabled-text);
+  cursor: not-allowed;
+}

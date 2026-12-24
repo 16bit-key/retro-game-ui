@@ -1,0 +1,50 @@
+/* Open/close button. The three lines turn into an × only while open (aria-expanded=true). */
+.rgu-burger {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  gap: var(--rgu-space-1);
+  padding: var(--rgu-space-2);
+  background: var(--rgu-color-bg);
+  color: var(--rgu-color-text);
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+  cursor: pointer;
+}
+
+.rgu-burger__bar {
+  display: block;
+  width: calc(var(--rgu-space-3) + var(--rgu-space-2));
+  height: var(--rgu-border-width);
+  background: currentcolor;
+}
+
+.rgu-burger:hover:not(:disabled) {
+  background: var(--rgu-color-bg-alt);
+}
+
+.rgu-burger:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}
+
+.rgu-burger[aria-expanded='true'] .rgu-burger__bar:nth-child(1) {
+  transform: translateY(calc(var(--rgu-border-width) + var(--rgu-space-1))) rotate(45deg);
+}
+
+.rgu-burger[aria-expanded='true'] .rgu-burger__bar:nth-child(2) {
+  opacity: 0;
+}
+
+.rgu-burger[aria-expanded='true'] .rgu-burger__bar:nth-child(3) {
+  transform: translateY(calc(-1 * (var(--rgu-border-width) + var(--rgu-space-1)))) rotate(-45deg);
+}
+
+.rgu-burger:disabled {
+  background: var(--rgu-color-disabled-bg);
+  color: var(--rgu-color-disabled-text);
+  border-color: var(--rgu-color-disabled-text);
+  cursor: not-allowed;
+}

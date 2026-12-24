@@ -1,0 +1,53 @@
+.rgu-image {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: var(--rgu-color-bg-alt);
+  color: var(--rgu-color-text-muted);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+}
+
+.rgu-image__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* While loading, only the background (bg-alt) is shown. Once loaded, the image covers the background */
+.rgu-image[data-state='loading'] .rgu-image__img {
+  opacity: 0;
+}
+
+.rgu-image[data-fit='contain'] .rgu-image__img {
+  object-fit: contain;
+}
+
+.rgu-image[data-fit='fill'] .rgu-image__img {
+  object-fit: fill;
+}
+
+/* On failure: symbol + text in the center */
+.rgu-image__fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--rgu-space-1);
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: var(--rgu-space-2);
+  text-align: center;
+}
+
+.rgu-image__mark::before {
+  content: var(--rgu-image-fallback-content);
+  color: var(--rgu-color-danger);
+}

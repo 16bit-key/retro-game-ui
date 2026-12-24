@@ -1,0 +1,235 @@
+/*
+ * Theme: velocity-16
+ * A near-future racing HUD style: a blue-violet background with a two-color neon border in cyan and magenta, bold text, and a diagonal speed-line gradient.
+ * It is distinguished from phosphor-16 (an austere HUD with a near-monochrome dark green to cyan palette and a thin glowing border) by its blue-violet background, two-color neon, and speed lines.
+ * No fonts are bundled; only a font-family fallback list is used.
+ */
+[data-rgu-theme='velocity-16'] {
+  /* Colors */
+  --rgu-color-canvas: #050818; /* Background of the whole screen (theme root); separate from the window background bg */
+  --rgu-color-bg: #0a1030;
+  --rgu-color-bg-alt: #141c48;
+  --rgu-color-popup-bg: #0a1030;
+  --rgu-color-text: #eaf6ff;
+  --rgu-color-text-muted: #8fa8d8;
+  --rgu-color-accent: #00c8ff;
+  --rgu-color-accent-text: #02141f;
+  --rgu-color-disabled-bg: #131a3d;
+  --rgu-color-disabled-text: #4d5f96;
+
+  /* Status colors (bright enough to read as text on a deep navy background) */
+  --rgu-color-success: #2ee66b;
+  --rgu-color-warning: #ffd21f;
+  --rgu-color-danger: #ff2e88;
+
+  /* Border (double border: copper-to-gold outer border + gap + milky-white inner line) */
+  --rgu-border-color: #00c8ff;
+  --rgu-border-width: 2px;
+  --rgu-border-inner-color: #ff2e88;
+  --rgu-border-inner-width: 1px;
+  --rgu-border-inner-gap: 2px;
+
+  /* Shadow and corners */
+  --rgu-shadow: 0 0 10px rgba(0, 200, 255, 0.5);
+  --rgu-radius: 2px;
+
+  /* Window surface background image (gradient, etc.). If none, only the bg color is used */
+  --rgu-surface-image: repeating-linear-gradient(115deg, rgba(0, 200, 255, 0.07) 0, rgba(0, 200, 255, 0.07) 2px, rgba(0, 200, 255, 0) 2px, rgba(0, 200, 255, 0) 16px);
+
+  /* Fonts (no font files bundled; prefer pixel-style monospace faces, falling back to generic families) */
+  --rgu-font-family: 'DotGothic16', 'PixelMplus12', ui-monospace, monospace;
+  --rgu-font-size: 16px;
+  --rgu-line-height: 1.5;
+  --rgu-font-weight: 700;
+
+  /* Spacing */
+  --rgu-space-1: 4px;
+  --rgu-space-2: 8px;
+  --rgu-space-3: 16px;
+
+  /* Cursor-style appearance */
+  --rgu-cursor-content: '\25B6';
+  --rgu-cursor-color: #00c8ff;
+
+  /* Gauge (remaining-amount bar) */
+  --rgu-gauge-track: #1a2456;
+  --rgu-gauge-fill: #00c8ff;
+  --rgu-gauge-fill-warning: #ffd21f;
+  --rgu-gauge-fill-danger: #ff2e88;
+
+  /* Heatmap (5 shade levels; 0 is the lowest, 4 the highest; level 2 and above use the strong text color) */
+  --rgu-heatmap-level-0: #141c48;
+  --rgu-heatmap-level-1: #1466a0;
+  --rgu-heatmap-level-2: #0f8ac2;
+  --rgu-heatmap-level-3: #29b8f0;
+  --rgu-heatmap-level-4: #7fe3ff;
+  --rgu-heatmap-text: #eaf6ff;
+  --rgu-heatmap-text-strong: #02141f;
+  /* Donut chart */
+  --rgu-donut-segment-1: #00c8ff;
+  --rgu-donut-segment-2: #ff2e88;
+  --rgu-donut-segment-3: #ffd21f;
+  --rgu-donut-segment-4: #2ee66b;
+  --rgu-donut-segment-5: #8a5cff;
+  --rgu-donut-segment-6: #ff8a2e;
+  --rgu-donut-track: #1a2456;
+  --rgu-donut-dim-opacity: 0.4;
+  --rgu-donut-size: 144px;
+  /* Chart (4 series colors, grid lines, bubble transparency, dashed line on focus) */
+  --rgu-chart-grid-width: 1;
+  --rgu-chart-bubble-opacity: 0.8;
+  --rgu-chart-label-size: 11px;
+  --rgu-chart-focus-dash: 4 2;
+  /* Candlestick chart (body colors for up and down; tick lines use the shared --rgu-chart-grid) */
+  --rgu-chart-up: var(--rgu-gauge-fill);
+  --rgu-chart-down: var(--rgu-gauge-fill-danger);
+  /* Bullet graph (3 qualitative bands from low to high; colors of the actual bar and target line) */
+  --rgu-bullet-range-1: #131a3d;
+  --rgu-bullet-range-2: #1a2456;
+  --rgu-bullet-range-3: #232f66;
+  --rgu-bullet-bar: #00c8ff;
+  --rgu-bullet-target: #eaf6ff;
+  /* Liquid gauge (container size and corners, wave flow duration) */
+  --rgu-liquid-size: 96px;
+  --rgu-liquid-radius: var(--rgu-radius);
+  --rgu-liquid-wave-duration: 2s;
+  /* Waterfall (bar colors for increase, decrease, and total; connector lines and axis use the border color) */
+  --rgu-waterfall-increase: #2ee66b;
+  --rgu-waterfall-decrease: #ff2e88;
+  --rgu-waterfall-total: #00c8ff;
+
+  /* Scroll area */
+  --rgu-scroll-track: #141c48;
+  --rgu-scroll-thumb: #4d5f96;
+
+  /* Menu item border (a style that gives each item its own border; used by selection grids, etc. A width of 0 means no border = the previous look) */
+  --rgu-menu-item-gap: 0px;
+  --rgu-menu-item-border-width: 0px;
+  --rgu-menu-item-border-color: transparent;
+  --rgu-menu-item-selected-border-color: transparent;
+
+  /* Checkbox and switch (check and indeterminate marks are symbol characters; the switch has track and knob colors and corners) */
+  --rgu-check-mark-content: '\2713';
+  --rgu-check-indeterminate-content: '\2212';
+  --rgu-switch-track-off: var(--rgu-color-disabled-bg);
+  --rgu-switch-track-on: var(--rgu-color-accent);
+  --rgu-switch-knob: var(--rgu-color-bg);
+  --rgu-switch-radius: var(--rgu-radius);
+
+  /* Slider and rating (the slider has track and thumb colors and corners; the rating has per-level symbol characters and colors) */
+  --rgu-slider-track: var(--rgu-color-disabled-bg);
+  --rgu-slider-fill: var(--rgu-color-accent);
+  --rgu-slider-thumb: var(--rgu-color-text);
+  --rgu-slider-radius: var(--rgu-radius);
+
+  /* Curve editor (colors of background, grid, curve, and control points; control point corners) */
+  --rgu-curve-bg: var(--rgu-color-disabled-bg);
+  --rgu-curve-grid: var(--rgu-color-disabled-text);
+  --rgu-curve-line: var(--rgu-color-accent);
+  --rgu-curve-point: var(--rgu-color-text);
+  --rgu-curve-point-active: var(--rgu-color-accent);
+  --rgu-curve-point-radius: var(--rgu-radius);
+  --rgu-rating-on-content: '\2605';
+  --rgu-rating-off-content: '\2606';
+  --rgu-rating-on-color: var(--rgu-color-accent);
+  --rgu-rating-off-color: var(--rgu-color-disabled-text);
+
+  /* Radar chart */
+  --rgu-radar-grid: var(--rgu-color-disabled-text);
+  --rgu-radar-grid-fill: transparent;
+  --rgu-radar-grid-width: var(--rgu-border-inner-width);
+  --rgu-radar-line-width: var(--rgu-border-inner-width);
+  --rgu-radar-area-opacity: 0.35;
+  --rgu-radar-series-1: var(--rgu-color-accent);
+  --rgu-radar-series-2: var(--rgu-color-danger);
+  --rgu-radar-series-3: var(--rgu-color-success);
+  --rgu-radar-series-4: var(--rgu-color-warning);
+
+  /* Dialog (text advance) */
+  --rgu-dialog-next-content: '\25BC';
+  --rgu-breadcrumb-separator-content: '\25B6';
+  --rgu-dialog-next-blink-duration: 1s;
+
+  /* Table sort symbols, collapsible panel arrows, position symbols for the paging indicator, and horizontal slide duration */
+  --rgu-sort-asc-content: '\25B2';
+  --rgu-sort-desc-content: '\25BC';
+  --rgu-expand-arrow-content: '\25B6';
+  --rgu-carousel-dot-on-content: '\25CF';
+  --rgu-carousel-dot-off-content: '\25CB';
+  --rgu-slide-duration: 0.2s;
+  /* Overlay (covers for Spotlight, Lightbox, and Tour; the color that dims the background) */
+  /* --rgu-overlay-color is for opacity compositing only. This is a translucent color used directly in background/box-shadow; its color and strength match overlay-color × overlay-opacity */
+  --rgu-backdrop-color: rgba(3, 6, 24, 0.65);
+  /* Overlay (modal, sheet, popover, notification) */
+  --rgu-overlay-color: #030618;
+  --rgu-overlay-opacity: 0.65;
+  --rgu-overlay-duration: 0.2s;
+  --rgu-layer-popover: 900;
+  --rgu-layer-overlay: 1000;
+  --rgu-layer-snackbar: 1100;
+  --rgu-popover-max-width: 20em;
+  /* Loading indicator (rotation speed and step count, placeholder blinking, curtain covering the area). Coarse-stepped styles use steps; smooth styles use linear/ease */
+  --rgu-spinner-size: 24px;
+  --rgu-spinner-duration: 1s;
+  --rgu-spinner-timing: linear;
+  --rgu-skeleton-color: var(--rgu-color-disabled-bg);
+  --rgu-skeleton-duration: 1.5s;
+  --rgu-skeleton-timing: ease-in-out;
+  --rgu-progress-circular-size: 64px;
+  /* Color picker surface (both ends of the saturation/lightness gradients; colors equivalent to pure white and black) */
+  --rgu-colorpicker-light: #ffffff;
+  --rgu-colorpicker-dark: #000000;
+  /* Image (symbol shown when loading fails) */
+  --rgu-image-fallback-content: '\00D7';
+
+  /* Chart series colors (pie charts etc.; 1 to 6 are used in order, and the 7th onward repeat) */
+  --rgu-chart-1: #00c8ff;
+  --rgu-chart-2: #ff2e88;
+  --rgu-chart-3: #ffd21f;
+  --rgu-chart-4: #2ee66b;
+  --rgu-chart-5: #8a5cff;
+  --rgu-chart-6: #ff8a2e;
+  /* Chart (area charts etc.: series colors, per-series line styles, fill strength, grid color and strength, guide line color, line width) */
+  --rgu-chart-series-1: var(--rgu-color-accent);
+  --rgu-chart-series-2: var(--rgu-color-success);
+  --rgu-chart-series-3: var(--rgu-color-warning);
+  --rgu-chart-series-4: var(--rgu-color-danger);
+  --rgu-chart-series-1-dash: none;
+  --rgu-chart-series-2-dash: none;
+  --rgu-chart-series-3-dash: none;
+  --rgu-chart-series-4-dash: none;
+  --rgu-chart-fill-opacity: 0.3;
+  --rgu-chart-grid: var(--rgu-color-text-muted);
+  --rgu-chart-grid-opacity: 0.3;
+  --rgu-chart-guide: var(--rgu-color-text);
+  --rgu-chart-line-width: 2px;
+  /* Sankey diagram (node and band colors, band strength; on selection, connected bands are made stronger and the others fainter) */
+  --rgu-sankey-node: var(--rgu-color-text);
+  --rgu-sankey-link: var(--rgu-color-text-muted);
+  --rgu-sankey-link-opacity: 0.35;
+  --rgu-sankey-link-opacity-active: 0.8;
+  --rgu-sankey-link-opacity-dim: 0.15;
+  /* Venn diagram (fills for sets 1 to 3, overlaps, and the selected region; translucent so overlaps show through) */
+  --rgu-venn-fill-1: color-mix(in srgb, var(--rgu-color-accent) 35%, transparent);
+  --rgu-venn-fill-2: color-mix(in srgb, var(--rgu-color-warning) 35%, transparent);
+  --rgu-venn-fill-3: color-mix(in srgb, var(--rgu-color-danger) 30%, transparent);
+  --rgu-venn-overlap-fill: color-mix(in srgb, var(--rgu-color-text) 28%, transparent);
+  --rgu-venn-selected-fill: color-mix(in srgb, var(--rgu-color-warning) 55%, transparent);
+  /* Pixel art (symbols 1=outline 2=main color 3=sub color 4=accent; follows the theme's palette) */
+  --rgu-sprite-1: var(--rgu-color-text);
+  --rgu-sprite-2: var(--rgu-color-accent);
+  --rgu-sprite-3: var(--rgu-color-warning);
+  --rgu-sprite-4: var(--rgu-color-danger);
+  /* Sunburst chart (colors 1 to 6 per branch and the width of segment boundary lines; deeper layers use a lighter shade of the same color) */
+  --rgu-sunburst-color-1: #00c8ff;
+  --rgu-sunburst-color-2: #ff2e88;
+  --rgu-sunburst-color-3: #ffd21f;
+  --rgu-sunburst-color-4: #2ee66b;
+  --rgu-sunburst-color-5: #8a5cff;
+  --rgu-sunburst-color-6: #ff8a2e;
+  --rgu-sunburst-stroke-width: 1px;
+  --rgu-sunburst-stroke-4: var(--rgu-color-bg);
+  --rgu-sunburst-dash-4: none;
+  --rgu-sunburst-selected-stroke: var(--rgu-color-accent);
+  --rgu-sunburst-selected-stroke-alt: var(--rgu-color-accent);
+}

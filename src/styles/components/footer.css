@@ -1,0 +1,42 @@
+/* Band paired with AppBar. The inner line of the double border moves toward the top edge, and the background is sunk slightly. */
+.rgu-footer {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--rgu-space-3);
+  width: 100%;
+  padding: var(--rgu-space-2) var(--rgu-space-3);
+  background: var(--rgu-color-bg-alt);
+  background-image: var(--rgu-surface-image);
+  color: var(--rgu-color-text-muted);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  border: var(--rgu-border-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+  box-shadow: inset 0 var(--rgu-border-inner-width) 0 0 var(--rgu-border-inner-color);
+}
+
+.rgu-footer__start,
+.rgu-footer__center,
+.rgu-footer__end {
+  display: flex;
+  align-items: center;
+  gap: var(--rgu-space-2);
+  min-width: 0;
+}
+
+.rgu-footer__start {
+  flex: 1 1 0;
+}
+
+.rgu-footer__center {
+  flex: 0 1 auto;
+  justify-content: center;
+}
+
+.rgu-footer__end {
+  flex: 1 1 0;
+  justify-content: flex-end;
+}

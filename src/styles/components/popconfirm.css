@@ -1,0 +1,74 @@
+.rgu-popconfirm {
+  position: relative;
+  display: inline-block;
+}
+
+.rgu-popconfirm__pop {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: var(--rgu-layer-popover);
+  box-sizing: border-box;
+  width: max-content;
+  max-width: var(--rgu-popover-max-width);
+  margin-top: var(--rgu-space-1);
+  padding: var(--rgu-space-2) var(--rgu-space-3);
+  background: var(--rgu-color-popup-bg);
+  color: var(--rgu-color-text);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  border: var(--rgu-border-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+  box-shadow:
+    inset 0 0 0 var(--rgu-border-inner-gap) var(--rgu-color-bg),
+    inset 0 0 0 calc(var(--rgu-border-inner-gap) + var(--rgu-border-inner-width)) var(--rgu-border-inner-color),
+    var(--rgu-shadow);
+}
+
+.rgu-popconfirm__title {
+  margin: 0 0 var(--rgu-space-2);
+}
+
+.rgu-popconfirm__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--rgu-space-2);
+}
+
+.rgu-popconfirm__confirm,
+.rgu-popconfirm__cancel {
+  position: relative;
+  margin: 0;
+  padding: 0 var(--rgu-space-3) 0 calc(var(--rgu-space-3) + var(--rgu-space-2));
+  background: transparent;
+  color: var(--rgu-color-text);
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  border: 0;
+  cursor: pointer;
+}
+
+.rgu-popconfirm__confirm::before,
+.rgu-popconfirm__cancel::before {
+  content: var(--rgu-cursor-content);
+  position: absolute;
+  left: var(--rgu-space-1);
+  color: var(--rgu-cursor-color);
+  visibility: hidden;
+}
+
+.rgu-popconfirm__confirm:hover::before,
+.rgu-popconfirm__cancel:hover::before,
+.rgu-popconfirm__confirm:focus-visible::before,
+.rgu-popconfirm__cancel:focus-visible::before {
+  visibility: visible;
+}
+
+.rgu-popconfirm__confirm:focus-visible,
+.rgu-popconfirm__cancel:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}

@@ -1,0 +1,122 @@
+.rgu-treemap {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+  background: var(--rgu-color-bg-alt);
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+}
+
+.rgu-treemap__tile,
+.rgu-treemap__group {
+  position: absolute;
+  box-sizing: border-box;
+  margin: 0;
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+}
+
+.rgu-treemap__tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  min-width: 0;
+  min-height: 0;
+  padding: var(--rgu-space-1);
+  overflow: hidden;
+  font: inherit;
+  text-align: left;
+  color: var(--rgu-color-accent-text);
+  background: var(--rgu-color-accent);
+}
+
+button.rgu-treemap__tile {
+  cursor: pointer;
+}
+
+.rgu-treemap__tile-label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rgu-treemap__tile-value {
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0.85;
+}
+
+.rgu-treemap__tile--success {
+  background: var(--rgu-color-success);
+}
+
+.rgu-treemap__tile--warning {
+  background: var(--rgu-color-warning);
+}
+
+.rgu-treemap__tile--danger {
+  background: var(--rgu-color-danger);
+}
+
+.rgu-treemap__tile:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent-text);
+  outline-offset: calc(-1 * var(--rgu-border-inner-gap) - var(--rgu-border-inner-width));
+  box-shadow: inset 0 0 0 var(--rgu-border-inner-width) var(--rgu-color-text);
+}
+
+.rgu-treemap__tile--selected {
+  border-width: var(--rgu-border-width);
+}
+
+.rgu-treemap__tile--selected .rgu-treemap__tile-label::before {
+  content: var(--rgu-cursor-content);
+  margin-right: var(--rgu-space-1);
+}
+
+.rgu-treemap__tile--disabled,
+.rgu-treemap--disabled .rgu-treemap__tile {
+  color: var(--rgu-color-disabled-text);
+  background: var(--rgu-color-disabled-bg);
+  cursor: default;
+}
+
+.rgu-treemap__group {
+  display: flex;
+  flex-direction: column;
+  background: var(--rgu-color-bg);
+}
+
+.rgu-treemap__group-label {
+  flex: none;
+  padding: 0 var(--rgu-space-1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-bottom: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+}
+
+.rgu-treemap__group--success > .rgu-treemap__group-label {
+  color: var(--rgu-color-success);
+}
+
+.rgu-treemap__group--warning > .rgu-treemap__group-label {
+  color: var(--rgu-color-warning);
+}
+
+.rgu-treemap__group--danger > .rgu-treemap__group-label {
+  color: var(--rgu-color-danger);
+}
+
+.rgu-treemap__group-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}

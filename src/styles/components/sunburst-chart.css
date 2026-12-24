@@ -1,0 +1,121 @@
+.rgu-sunburst {
+  position: relative;
+  display: inline-block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--rgu-space-3) * 16);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+}
+
+.rgu-sunburst__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Branch color is chosen by data-branch (1-6); deeper levels are lighter. */
+.rgu-sunburst__slice {
+  fill: var(--rgu-sunburst-color-1);
+  stroke: var(--rgu-color-bg);
+  stroke-width: var(--rgu-sunburst-stroke-width);
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+  outline: none;
+}
+
+.rgu-sunburst__slice[data-branch='2'] {
+  fill: var(--rgu-sunburst-color-2);
+}
+
+.rgu-sunburst__slice[data-branch='3'] {
+  fill: var(--rgu-sunburst-color-3);
+}
+
+/* The outline and dash of branch 4 can optionally be overridden by a theme (to tell it apart from branch 3 in a 4-level theme). */
+.rgu-sunburst__slice[data-branch='4'] {
+  fill: var(--rgu-sunburst-color-4);
+  stroke: var(--rgu-sunburst-stroke-4, var(--rgu-color-bg));
+  stroke-dasharray: var(--rgu-sunburst-dash-4, none);
+}
+
+.rgu-sunburst__slice[data-branch='5'] {
+  fill: var(--rgu-sunburst-color-5);
+}
+
+.rgu-sunburst__slice[data-branch='6'] {
+  fill: var(--rgu-sunburst-color-6);
+}
+
+.rgu-sunburst__slice[data-depth='1'] {
+  fill-opacity: 0.8;
+}
+
+.rgu-sunburst__slice[data-depth='2'] {
+  fill-opacity: 0.6;
+}
+
+.rgu-sunburst__slice:not([data-depth='0']):not([data-depth='1']):not([data-depth='2']) {
+  fill-opacity: 0.45;
+}
+
+.rgu-sunburst__slice:hover {
+  stroke: var(--rgu-color-text);
+}
+
+/* Selected and focused arcs get a thick accent-colored outline so they stand out (not relying on color alone).
+   Themes where the accent color matches the fill change the outline color via --rgu-sunburst-selected-stroke. */
+.rgu-sunburst__slice[data-selected='true'],
+.rgu-sunburst__slice:focus-visible {
+  stroke: var(--rgu-sunburst-selected-stroke, var(--rgu-color-accent));
+  stroke-width: var(--rgu-border-width);
+  stroke-dasharray: none;
+}
+
+/* Alternate outline color for themes where the selection outline matches the fill of branches 1 and 5 (if unset, same as the normal selection outline). */
+.rgu-sunburst__slice[data-branch='1'][data-selected='true'],
+.rgu-sunburst__slice[data-branch='1']:focus-visible,
+.rgu-sunburst__slice[data-branch='5'][data-selected='true'],
+.rgu-sunburst__slice[data-branch='5']:focus-visible {
+  stroke: var(--rgu-sunburst-selected-stroke-alt, var(--rgu-sunburst-selected-stroke, var(--rgu-color-accent)));
+}
+
+.rgu-sunburst__slice[data-selected='true'] {
+  fill-opacity: 1;
+}
+
+.rgu-sunburst__center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 30%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.rgu-sunburst__name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--rgu-color-text-muted);
+}
+
+.rgu-sunburst[data-disabled='true'] .rgu-sunburst__slice {
+  fill: var(--rgu-color-disabled-bg);
+  fill-opacity: 1;
+  cursor: not-allowed;
+}
+
+.rgu-sunburst[data-disabled='true'] .rgu-sunburst__center {
+  color: var(--rgu-color-disabled-text);
+}

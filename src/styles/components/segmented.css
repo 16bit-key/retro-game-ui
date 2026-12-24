@@ -1,0 +1,60 @@
+.rgu-segmented {
+  display: inline-flex;
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+}
+
+/* Borders of adjacent items overlap to look like a single line. The selected state is shown with the border and background color (accent), without lifting or adding a shadow. */
+.rgu-segmented__item {
+  position: relative;
+  box-sizing: border-box;
+  margin: 0 0 0 calc(var(--rgu-border-inner-width) * -1);
+  padding: var(--rgu-space-1) var(--rgu-space-3);
+  background: var(--rgu-color-bg);
+  color: var(--rgu-color-text);
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: inherit;
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.rgu-segmented__item:first-child {
+  margin-left: 0;
+  border-top-left-radius: var(--rgu-radius);
+  border-bottom-left-radius: var(--rgu-radius);
+}
+
+.rgu-segmented__item:last-child {
+  border-top-right-radius: var(--rgu-radius);
+  border-bottom-right-radius: var(--rgu-radius);
+}
+
+.rgu-segmented__item:hover:not(:disabled):not([aria-checked='true']) {
+  background: var(--rgu-color-bg-alt);
+}
+
+.rgu-segmented__item[aria-checked='true'] {
+  z-index: 1;
+  background: var(--rgu-color-accent);
+  color: var(--rgu-color-accent-text);
+  border-color: var(--rgu-color-accent);
+}
+
+.rgu-segmented__item:focus-visible {
+  z-index: 2;
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}
+
+.rgu-segmented__item:disabled {
+  background: var(--rgu-color-disabled-bg);
+  color: var(--rgu-color-disabled-text);
+  border-color: var(--rgu-color-disabled-text);
+  cursor: not-allowed;
+}

@@ -1,0 +1,102 @@
+/* Two lists (candidates / selected) and a move button in the center. The item checkboxes are shared with Checkbox (checkbox.css). */
+.rgu-transfer {
+  display: flex;
+  align-items: stretch;
+  gap: var(--rgu-space-2);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+}
+
+.rgu-transfer__list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  /* Clip on the border side so the corners of the head band (__head) do not stick out past the border's rounded corners */
+  overflow: hidden;
+  min-width: 0;
+  box-sizing: border-box;
+  background: var(--rgu-color-bg);
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+}
+
+.rgu-transfer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--rgu-space-2);
+  padding: var(--rgu-space-1) var(--rgu-space-2);
+  background: var(--rgu-color-bg-alt);
+  border-bottom: var(--rgu-border-inner-width) solid var(--rgu-border-inner-color);
+}
+
+.rgu-transfer__count {
+  color: var(--rgu-color-text-muted);
+}
+
+.rgu-transfer__items {
+  flex: 1;
+  margin: 0;
+  padding: var(--rgu-space-1) 0;
+  list-style: none;
+}
+
+.rgu-transfer__item {
+  padding: 0 var(--rgu-space-2);
+}
+
+.rgu-transfer__actions {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--rgu-space-2);
+}
+
+/* The arrows of the move buttons are the theme's cursor symbol. The left-pointing one reuses the right-pointing one, flipped */
+.rgu-transfer__move {
+  box-sizing: border-box;
+  padding: var(--rgu-space-1) var(--rgu-space-2);
+  background: var(--rgu-color-bg);
+  color: var(--rgu-color-text);
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: inherit;
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+  cursor: pointer;
+}
+
+.rgu-transfer__move::before {
+  content: var(--rgu-cursor-content);
+  display: inline-block;
+}
+
+.rgu-transfer__move--to-source::before {
+  transform: scaleX(-1);
+}
+
+.rgu-transfer__move:hover:not(:disabled) {
+  background: var(--rgu-color-bg-alt);
+}
+
+.rgu-transfer__move:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}
+
+.rgu-transfer__move:active:not(:disabled) {
+  background: var(--rgu-color-accent);
+  color: var(--rgu-color-accent-text);
+}
+
+.rgu-transfer__move:disabled {
+  background: var(--rgu-color-disabled-bg);
+  color: var(--rgu-color-disabled-text);
+  border-color: var(--rgu-color-disabled-text);
+  cursor: not-allowed;
+}

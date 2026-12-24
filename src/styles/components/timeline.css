@@ -1,0 +1,59 @@
+/* One variant with a left line. The line connects across items, and a dot sits at the head of each item */
+.rgu-timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+}
+
+.rgu-timeline__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0 0 var(--rgu-space-3) calc(var(--rgu-space-3) + var(--rgu-space-2));
+  border-left: var(--rgu-border-width) solid var(--rgu-border-color);
+  margin-left: var(--rgu-space-1);
+}
+
+.rgu-timeline__item:last-child {
+  padding-bottom: 0;
+  border-left-color: transparent;
+}
+
+/* Dot: overlaid on the line. The current position is filled with the accent color */
+.rgu-timeline__dot {
+  position: absolute;
+  top: var(--rgu-space-1);
+  left: calc(var(--rgu-border-width) / -2 - var(--rgu-space-1));
+  box-sizing: border-box;
+  width: calc(var(--rgu-space-1) * 2 + var(--rgu-border-width));
+  height: calc(var(--rgu-space-1) * 2 + var(--rgu-border-width));
+  background: var(--rgu-color-bg);
+  border: var(--rgu-border-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+}
+
+.rgu-timeline__item[data-current] > .rgu-timeline__dot {
+  background: var(--rgu-color-accent);
+  border-color: var(--rgu-color-accent);
+}
+
+.rgu-timeline__time {
+  color: var(--rgu-color-text-muted);
+}
+
+.rgu-timeline__title {
+  color: var(--rgu-color-text);
+}
+
+.rgu-timeline__item[data-current] > .rgu-timeline__title {
+  color: var(--rgu-color-accent);
+}
+
+.rgu-timeline__content {
+  color: var(--rgu-color-text-muted);
+}

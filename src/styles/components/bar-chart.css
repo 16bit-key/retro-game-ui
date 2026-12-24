@@ -1,0 +1,125 @@
+/* The component specifies the bar position and length in %. The size can be overridden with height / width (or className) */
+.rgu-bar-chart {
+  display: flex;
+  gap: var(--rgu-space-2);
+  box-sizing: border-box;
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+}
+
+.rgu-bar-chart--vertical {
+  flex-direction: row;
+  align-items: stretch;
+  height: calc(var(--rgu-space-3) * 12);
+}
+
+.rgu-bar-chart--horizontal {
+  flex-direction: column;
+}
+
+.rgu-bar-chart__item {
+  display: flex;
+  min-width: 0;
+  gap: var(--rgu-space-1);
+}
+
+.rgu-bar-chart--vertical .rgu-bar-chart__item {
+  flex: 1;
+  flex-direction: column;
+}
+
+.rgu-bar-chart--horizontal .rgu-bar-chart__item {
+  flex-direction: row-reverse;
+  align-items: center;
+}
+
+.rgu-bar-chart__track {
+  position: relative;
+  flex: 1;
+  background: var(--rgu-gauge-track);
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+}
+
+.rgu-bar-chart--horizontal .rgu-bar-chart__track {
+  height: calc(var(--rgu-space-3) * 1.5);
+}
+
+.rgu-bar-chart__label {
+  flex: none;
+  color: var(--rgu-color-text-muted);
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rgu-bar-chart--horizontal .rgu-bar-chart__label {
+  width: calc(var(--rgu-space-3) * 6);
+  text-align: start;
+}
+
+.rgu-bar-chart__baseline {
+  position: absolute;
+  background: var(--rgu-border-inner-color);
+}
+
+.rgu-bar-chart--vertical .rgu-bar-chart__baseline {
+  left: 0;
+  right: 0;
+  height: var(--rgu-border-inner-width);
+}
+
+.rgu-bar-chart--horizontal .rgu-bar-chart__baseline {
+  top: 0;
+  bottom: 0;
+  width: var(--rgu-border-inner-width);
+}
+
+.rgu-bar-chart__bar {
+  position: absolute;
+  box-sizing: border-box;
+  background: var(--rgu-color-accent);
+  color: var(--rgu-color-accent-text);
+}
+
+.rgu-bar-chart--vertical .rgu-bar-chart__bar {
+  left: var(--rgu-space-1);
+  right: var(--rgu-space-1);
+}
+
+.rgu-bar-chart--horizontal .rgu-bar-chart__bar {
+  top: var(--rgu-space-1);
+  bottom: var(--rgu-space-1);
+}
+
+.rgu-bar-chart__bar--negative {
+  background: var(--rgu-color-danger);
+}
+
+.rgu-bar-chart__bar--range {
+  background: var(--rgu-color-success);
+}
+
+/* The value text sits at the outer end of the bar */
+.rgu-bar-chart__value {
+  position: absolute;
+  white-space: nowrap;
+  color: var(--rgu-color-text);
+}
+
+.rgu-bar-chart--vertical .rgu-bar-chart__value {
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.rgu-bar-chart--horizontal .rgu-bar-chart__value {
+  left: 100%;
+  top: 50%;
+  padding-left: var(--rgu-space-1);
+  transform: translateY(-50%);
+}

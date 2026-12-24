@@ -1,0 +1,64 @@
+/* Chart that compares per-stage numbers by width. The stage color is switched by data-tone (default / success / warning / danger). */
+.rgu-funnel-chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rgu-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  box-sizing: border-box;
+  color: var(--rgu-color-text);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+}
+
+.rgu-funnel-chart__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--rgu-space-2);
+}
+
+.rgu-funnel-chart__label {
+  color: var(--rgu-color-text-muted);
+}
+
+.rgu-funnel-chart__track {
+  display: flex;
+  justify-content: center;
+  box-sizing: border-box;
+  height: calc(var(--rgu-space-3) * 2);
+  background: var(--rgu-gauge-track);
+  border: var(--rgu-border-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+  overflow: hidden;
+}
+
+.rgu-funnel-chart__bar {
+  display: block;
+  height: 100%;
+  background: var(--rgu-gauge-fill);
+}
+
+.rgu-funnel-chart__item[data-tone='success'] .rgu-funnel-chart__bar {
+  background: var(--rgu-color-success);
+}
+
+.rgu-funnel-chart__item[data-tone='warning'] .rgu-funnel-chart__bar {
+  background: var(--rgu-gauge-fill-warning);
+}
+
+.rgu-funnel-chart__item[data-tone='danger'] .rgu-funnel-chart__bar {
+  background: var(--rgu-gauge-fill-danger);
+}
+
+.rgu-funnel-chart__value {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.rgu-funnel-chart__rate {
+  color: var(--rgu-color-text-muted);
+}

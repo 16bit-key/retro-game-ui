@@ -1,0 +1,72 @@
+.rgu-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rgu-space-2);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+  cursor: pointer;
+}
+
+/* The base is the track. The knob is drawn with ::before and moves right when on (no animation; it switches in a single frame). */
+.rgu-switch__input {
+  position: relative;
+  box-sizing: border-box;
+  flex: none;
+  appearance: none;
+  width: calc(var(--rgu-space-3) * 2 + var(--rgu-space-2));
+  height: calc(var(--rgu-space-3) + var(--rgu-space-2));
+  margin: 0;
+  background: var(--rgu-switch-track-off);
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-switch-radius);
+  cursor: inherit;
+}
+
+.rgu-switch__input::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: var(--rgu-space-1);
+  transform: translateY(-50%);
+  box-sizing: border-box;
+  width: var(--rgu-space-3);
+  height: var(--rgu-space-3);
+  background: var(--rgu-switch-knob);
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-switch-radius);
+}
+
+.rgu-switch__input:checked {
+  background: var(--rgu-switch-track-on);
+}
+
+.rgu-switch__input:checked::before {
+  left: calc(100% - var(--rgu-space-1) - var(--rgu-space-3));
+}
+
+.rgu-switch__input:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}
+
+.rgu-switch__input:disabled {
+  background: var(--rgu-color-disabled-bg);
+  border-color: var(--rgu-color-disabled-text);
+  cursor: not-allowed;
+}
+
+.rgu-switch__input:disabled::before {
+  background: var(--rgu-color-disabled-text);
+  border-color: var(--rgu-color-disabled-text);
+}
+
+.rgu-switch__input:disabled + .rgu-switch__label {
+  color: var(--rgu-color-disabled-text);
+}
+
+.rgu-switch:has(:disabled) {
+  cursor: not-allowed;
+}

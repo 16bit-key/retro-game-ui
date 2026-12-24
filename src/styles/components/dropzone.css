@@ -1,0 +1,51 @@
+/* Drop target. Normally a dashed border; while dragging (data-dragging) it changes to a solid, accent-colored border and background. */
+.rgu-dropzone {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: var(--rgu-space-3);
+  background: var(--rgu-color-bg);
+  color: var(--rgu-color-text-muted);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  text-align: center;
+  border: var(--rgu-border-width) dashed var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+  cursor: pointer;
+}
+
+.rgu-dropzone__native {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.rgu-dropzone:hover:not([aria-disabled='true']) {
+  background: var(--rgu-color-bg-alt);
+}
+
+.rgu-dropzone:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}
+
+.rgu-dropzone[data-dragging] {
+  background: var(--rgu-color-bg-alt);
+  color: var(--rgu-color-text);
+  border-style: solid;
+  border-color: var(--rgu-color-accent);
+}
+
+.rgu-dropzone[aria-disabled='true'] {
+  background: var(--rgu-color-disabled-bg);
+  color: var(--rgu-color-disabled-text);
+  border-color: var(--rgu-color-disabled-text);
+  cursor: not-allowed;
+}

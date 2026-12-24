@@ -1,0 +1,53 @@
+.rgu-button {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-block;
+  padding: var(--rgu-space-1) var(--rgu-space-3) var(--rgu-space-1) calc(var(--rgu-space-3) + var(--rgu-space-2));
+  background: var(--rgu-color-bg);
+  color: var(--rgu-color-text);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+  cursor: pointer;
+}
+
+/* Cursor-like hover presentation: show a symbol character on the left (the symbol is swappable via tokens) */
+.rgu-button::before {
+  content: var(--rgu-cursor-content);
+  position: absolute;
+  left: var(--rgu-space-1);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--rgu-cursor-color);
+  visibility: hidden;
+}
+
+.rgu-button:hover:not(:disabled)::before,
+.rgu-button:focus-visible:not(:disabled)::before {
+  visibility: visible;
+}
+
+.rgu-button:hover:not(:disabled) {
+  background: var(--rgu-color-bg-alt);
+}
+
+.rgu-button:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}
+
+.rgu-button:active:not(:disabled) {
+  background: var(--rgu-color-accent);
+  color: var(--rgu-color-accent-text);
+  transform: translate(var(--rgu-border-inner-width), var(--rgu-border-inner-width));
+}
+
+.rgu-button:disabled {
+  background: var(--rgu-color-disabled-bg);
+  color: var(--rgu-color-disabled-text);
+  border-color: var(--rgu-color-disabled-text);
+  cursor: not-allowed;
+}

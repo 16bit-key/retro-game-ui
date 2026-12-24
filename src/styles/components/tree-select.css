@@ -1,0 +1,70 @@
+/* Tree-structure panel. The parts shared by the trigger and panel are in picker-core.css. */
+.rgu-treeselect__panel {
+  min-width: 100%;
+}
+
+.rgu-treeselect__tree,
+.rgu-treeselect__group {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* One row (the item body). Only this row is highlighted, not the whole nested li */
+.rgu-treeselect__row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--rgu-space-1);
+  padding: var(--rgu-space-1) var(--rgu-space-3) var(--rgu-space-1)
+    calc(var(--rgu-space-3) + var(--rgu-space-2) + var(--rgu-treeselect-level, 0) * var(--rgu-space-3));
+  cursor: pointer;
+}
+
+/* The cursor symbol sits at the left edge of the highlighted row (same mechanism as Menu) */
+.rgu-treeselect__row::before {
+  content: var(--rgu-cursor-content);
+  position: absolute;
+  left: var(--rgu-space-1);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--rgu-cursor-color);
+  visibility: hidden;
+}
+
+.rgu-treeselect__item[data-active] > .rgu-treeselect__row {
+  background: var(--rgu-color-bg-alt);
+}
+
+.rgu-treeselect__item[data-active] > .rgu-treeselect__row::before {
+  visibility: visible;
+}
+
+.rgu-treeselect__item[aria-selected='true'] > .rgu-treeselect__row {
+  color: var(--rgu-color-accent);
+}
+
+.rgu-treeselect__item[aria-disabled='true'] > .rgu-treeselect__row {
+  color: var(--rgu-color-disabled-text);
+  cursor: not-allowed;
+}
+
+/* Open/close indicator. A closed branch points right and an open one points down. A leaf only reserves the width */
+.rgu-treeselect__toggle {
+  flex: none;
+  min-width: var(--rgu-space-3);
+  color: var(--rgu-color-text-muted);
+}
+
+.rgu-treeselect__item[aria-expanded] > .rgu-treeselect__row > .rgu-treeselect__toggle::before {
+  content: var(--rgu-cursor-content);
+}
+
+.rgu-treeselect__item[aria-expanded='true'] > .rgu-treeselect__row > .rgu-treeselect__toggle::before {
+  content: var(--rgu-dialog-next-content);
+}
+
+.rgu-treeselect__item[aria-selected='true'] > .rgu-treeselect__row > .rgu-treeselect__text::after {
+  content: var(--rgu-check-mark-content);
+  margin-left: var(--rgu-space-2);
+}

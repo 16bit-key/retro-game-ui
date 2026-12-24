@@ -1,0 +1,7 @@
+/* Pixel art: dimensions are given by width/height attributes (integer multiples). Colors are --rgu-sprite-1 to 4 (swapped by the theme). */
+.rgu-sprite {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+  image-rendering: pixelated;
+}

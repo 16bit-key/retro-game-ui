@@ -1,0 +1,139 @@
+/* The diagram scales with the viewBox ratio, and its size is set by width (or className). Colors cycle through the existing color tokens */
+.rgu-chord {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--rgu-space-2);
+  width: calc(var(--rgu-space-3) * 16);
+  max-width: 100%;
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+}
+
+.rgu-chord__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.rgu-chord__c0 {
+  --rgu-chord-color: var(--rgu-color-accent);
+}
+
+.rgu-chord__c1 {
+  --rgu-chord-color: var(--rgu-color-success);
+}
+
+.rgu-chord__c2 {
+  --rgu-chord-color: var(--rgu-color-warning);
+}
+
+.rgu-chord__c3 {
+  --rgu-chord-color: var(--rgu-color-danger);
+}
+
+.rgu-chord__c4 {
+  --rgu-chord-color: var(--rgu-color-text-muted);
+}
+
+.rgu-chord__ribbon {
+  fill: var(--rgu-chord-color);
+  fill-opacity: 0.45;
+  stroke: var(--rgu-border-color);
+  stroke-width: var(--rgu-border-inner-width);
+  vector-effect: non-scaling-stroke;
+}
+
+.rgu-chord__ribbon--dim {
+  fill-opacity: 0.1;
+  stroke-opacity: 0.3;
+}
+
+.rgu-chord__arc {
+  fill: var(--rgu-chord-color);
+  stroke: var(--rgu-border-color);
+  stroke-width: var(--rgu-border-inner-width);
+  vector-effect: non-scaling-stroke;
+}
+
+.rgu-chord__arc--dim {
+  fill-opacity: 0.4;
+}
+
+.rgu-chord__arc--selected {
+  stroke-width: var(--rgu-border-width);
+}
+
+.rgu-chord__arc--interactive {
+  cursor: pointer;
+}
+
+.rgu-chord__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rgu-space-1) var(--rgu-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rgu-chord__button,
+.rgu-chord__static {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rgu-space-1);
+  box-sizing: border-box;
+  padding: var(--rgu-space-1) var(--rgu-space-2);
+  border: var(--rgu-border-inner-width) solid transparent;
+  border-radius: var(--rgu-radius);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.rgu-chord__button {
+  cursor: pointer;
+}
+
+.rgu-chord__button:hover:not(:disabled) {
+  background: var(--rgu-color-bg-alt);
+}
+
+.rgu-chord__button[aria-pressed='true'] {
+  border-color: var(--rgu-border-color);
+  background: var(--rgu-color-bg-alt);
+}
+
+.rgu-chord__button:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}
+
+.rgu-chord__button:disabled {
+  color: var(--rgu-color-disabled-text);
+  cursor: default;
+}
+
+.rgu-chord__swatch {
+  flex: none;
+  width: var(--rgu-space-2);
+  height: var(--rgu-space-2);
+  background: var(--rgu-chord-color);
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+}
+
+.rgu-chord__total {
+  color: var(--rgu-color-text-muted);
+}
+
+.rgu-chord--disabled .rgu-chord__ribbon,
+.rgu-chord--disabled .rgu-chord__arc {
+  fill: var(--rgu-color-disabled-bg);
+}
+
+.rgu-chord--disabled .rgu-chord__swatch {
+  background: var(--rgu-color-disabled-bg);
+}

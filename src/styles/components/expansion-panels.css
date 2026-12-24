@@ -1,0 +1,88 @@
+.rgu-expansion {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+}
+
+/* Borders of adjacent panels overlap so they look like a single line */
+.rgu-expansion__item {
+  /* Clip on the border side so the corners of the header band (__header) do not stick out past the rounded corners of the end panels */
+  overflow: hidden;
+  background: var(--rgu-color-bg);
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+}
+
+.rgu-expansion__item + .rgu-expansion__item {
+  margin-top: calc(var(--rgu-border-inner-width) * -1);
+}
+
+.rgu-expansion__item:first-child {
+  border-top-left-radius: var(--rgu-radius);
+  border-top-right-radius: var(--rgu-radius);
+}
+
+.rgu-expansion__item:last-child {
+  border-bottom-left-radius: var(--rgu-radius);
+  border-bottom-right-radius: var(--rgu-radius);
+}
+
+.rgu-expansion__heading {
+  margin: 0;
+  font: inherit;
+}
+
+.rgu-expansion__header {
+  display: flex;
+  align-items: center;
+  gap: var(--rgu-space-2);
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: var(--rgu-space-1) var(--rgu-space-3);
+  background: var(--rgu-color-bg-alt);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.rgu-expansion__header:hover:not(:disabled) {
+  color: var(--rgu-color-accent);
+}
+
+.rgu-expansion__header:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: calc(var(--rgu-border-inner-width) * -1);
+}
+
+.rgu-expansion__header:disabled {
+  background: var(--rgu-color-disabled-bg);
+  color: var(--rgu-color-disabled-text);
+  cursor: not-allowed;
+}
+
+/* Arrow symbol (swapped via tokens). Rotates 90 degrees when open */
+.rgu-expansion__arrow::before {
+  content: var(--rgu-expand-arrow-content);
+  display: inline-block;
+  color: var(--rgu-color-accent);
+}
+
+.rgu-expansion__header[aria-expanded='true'] .rgu-expansion__arrow::before {
+  transform: rotate(90deg);
+}
+
+.rgu-expansion__body {
+  padding: var(--rgu-space-2) var(--rgu-space-3);
+  border-top: var(--rgu-border-inner-width) solid var(--rgu-border-inner-color);
+}
+
+.rgu-expansion__body[hidden] {
+  display: none;
+}

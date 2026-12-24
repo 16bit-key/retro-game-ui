@@ -1,0 +1,5 @@
+/* The label, input field and error styles are shared with Input (input.css). This file only has rules specific to multi-line input. */
+.rgu-textarea__field {
+  min-height: calc(var(--rgu-space-3) * 4);
+  resize: vertical;
+}

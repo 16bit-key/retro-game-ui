@@ -1,0 +1,52 @@
+/* Bulk-action bar fixed to the bottom of the screen. Thick border and double border; the count uses the accent color. */
+.rgu-actionbar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--rgu-space-3);
+  padding: var(--rgu-space-2) var(--rgu-space-3);
+  background: var(--rgu-color-bg);
+  background-image: var(--rgu-surface-image);
+  color: var(--rgu-color-text);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  border: var(--rgu-border-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+  box-shadow:
+    var(--rgu-shadow),
+    inset 0 0 0 var(--rgu-border-inner-gap) var(--rgu-color-bg),
+    inset 0 0 0 calc(var(--rgu-border-inner-gap) + var(--rgu-border-inner-width)) var(--rgu-border-inner-color);
+}
+
+.rgu-actionbar[data-inline='true'] {
+  position: static;
+  right: auto;
+  bottom: auto;
+  left: auto;
+}
+
+.rgu-actionbar__count {
+  display: flex;
+  align-items: baseline;
+  gap: var(--rgu-space-1);
+  min-width: 0;
+}
+
+.rgu-actionbar__number {
+  color: var(--rgu-color-accent);
+}
+
+.rgu-actionbar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--rgu-space-2);
+  margin-left: auto;
+}

@@ -1,0 +1,61 @@
+.rgu-bullet {
+  display: flex;
+  align-items: center;
+  gap: var(--rgu-space-2);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+}
+
+.rgu-bullet__label {
+  flex: none;
+}
+
+/* Bands (qualitative). The actual-value bar is thinner than the bands and centered, and the target line spans the full band */
+.rgu-bullet__track {
+  position: relative;
+  flex: 1;
+  box-sizing: border-box;
+  display: flex;
+  height: var(--rgu-space-3);
+  overflow: hidden;
+  background: var(--rgu-bullet-range-3);
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+}
+
+.rgu-bullet__range {
+  flex: none;
+  height: 100%;
+}
+
+.rgu-bullet__range--1 {
+  background: var(--rgu-bullet-range-1);
+}
+
+.rgu-bullet__range--2 {
+  background: var(--rgu-bullet-range-2);
+}
+
+.rgu-bullet__range--3 {
+  background: var(--rgu-bullet-range-3);
+}
+
+.rgu-bullet__bar {
+  position: absolute;
+  top: 25%;
+  bottom: 25%;
+  left: 0;
+  background: var(--rgu-bullet-bar);
+}
+
+.rgu-bullet__target {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--rgu-border-inner-width);
+  margin-left: calc(var(--rgu-border-inner-width) / -2);
+  background: var(--rgu-bullet-target);
+}

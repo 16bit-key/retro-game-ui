@@ -1,0 +1,17 @@
+/* Load order: @after window.css (load after it to keep the priority of rules that may overlap on the same element) */
+/* The window style uses rgu-window as is, and the component supplies the position (left / top) inline. */
+.rgu-floating-window {
+  position: absolute;
+  z-index: 10;
+}
+
+.rgu-floating-window__handle {
+  cursor: move;
+  touch-action: none;
+  user-select: none;
+}
+
+.rgu-floating-window__handle:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}

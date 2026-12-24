@@ -1,0 +1,87 @@
+/* Word size is graded by data-level (1-5). The base is the theme's font size. Colors and borders change with theme tokens. */
+.rgu-word-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--rgu-space-1) var(--rgu-space-3);
+  margin: 0;
+  padding: var(--rgu-space-2);
+  list-style: none;
+  font-family: var(--rgu-font-family);
+  font-weight: var(--rgu-font-weight);
+  line-height: var(--rgu-line-height);
+  color: var(--rgu-color-text);
+}
+
+.rgu-word-cloud__item {
+  margin: 0;
+  padding: 0;
+}
+
+.rgu-word-cloud__word {
+  display: inline-block;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 var(--rgu-space-1);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--rgu-font-size);
+  line-height: inherit;
+}
+
+.rgu-word-cloud__word[data-level='1'] {
+  font-size: var(--rgu-font-size);
+  color: var(--rgu-color-text-muted);
+}
+
+.rgu-word-cloud__word[data-level='2'] {
+  font-size: calc(var(--rgu-font-size) * 1.25);
+}
+
+.rgu-word-cloud__word[data-level='3'] {
+  font-size: calc(var(--rgu-font-size) * 1.5);
+}
+
+.rgu-word-cloud__word[data-level='4'] {
+  font-size: calc(var(--rgu-font-size) * 1.9);
+  color: var(--rgu-color-accent);
+}
+
+.rgu-word-cloud__word[data-level='5'] {
+  font-size: calc(var(--rgu-font-size) * 2.4);
+  color: var(--rgu-color-accent);
+}
+
+button.rgu-word-cloud__word {
+  cursor: pointer;
+}
+
+button.rgu-word-cloud__word:hover {
+  background: var(--rgu-color-bg-alt);
+}
+
+button.rgu-word-cloud__word:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: calc(var(--rgu-border-inner-width) * -1);
+}
+
+/* So as not to lose to the level color rule [data-level] (0,2,0), add [data-level] to the selected state too to match specificity. */
+.rgu-word-cloud__word--selected[data-level],
+button.rgu-word-cloud__word--selected[data-level]:hover {
+  background: var(--rgu-color-accent);
+  color: var(--rgu-color-accent-text);
+}
+
+.rgu-word-cloud__word--selected::before {
+  content: var(--rgu-cursor-content);
+  margin-right: var(--rgu-space-1);
+  font-size: var(--rgu-font-size);
+}
+
+.rgu-word-cloud--disabled .rgu-word-cloud__word {
+  color: var(--rgu-color-disabled-text);
+  background: transparent;
+  cursor: default;
+}

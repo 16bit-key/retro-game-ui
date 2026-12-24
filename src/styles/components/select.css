@@ -1,0 +1,40 @@
+.rgu-select {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rgu-space-1);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+}
+
+.rgu-select__label {
+  color: var(--rgu-color-text);
+}
+
+/* The arrow is left native (no custom arrow, to avoid hard-coding a color) */
+.rgu-select__field {
+  box-sizing: border-box;
+  padding: var(--rgu-space-1) var(--rgu-space-2);
+  background: var(--rgu-color-popup-bg);
+  color: var(--rgu-color-text);
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: inherit;
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+}
+
+.rgu-select__field:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}
+
+.rgu-select__field:disabled {
+  background: var(--rgu-color-disabled-bg);
+  color: var(--rgu-color-disabled-text);
+  border-color: var(--rgu-color-disabled-text);
+  cursor: not-allowed;
+}

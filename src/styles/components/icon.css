@@ -1,0 +1,8 @@
+/* Load order: @after multi-select.css notification.css number-input.css tags-input.css (load after them to keep the priority of rules that may overlap on the same element) */
+/* Glyph: the color inherits currentColor. The size is given by the width/height attributes. */
+.rgu-icon {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+  fill: currentColor;
+}

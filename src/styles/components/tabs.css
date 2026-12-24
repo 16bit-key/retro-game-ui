@@ -1,0 +1,60 @@
+.rgu-tabs {
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+}
+
+.rgu-tabs__list {
+  display: flex;
+  gap: var(--rgu-space-1);
+  padding-left: var(--rgu-space-2);
+}
+
+.rgu-tabs__tab {
+  box-sizing: border-box;
+  margin: 0;
+  /* Overlap the bottom edge by the border thickness so the selected tab can cover the panel's top border */
+  margin-bottom: calc(var(--rgu-border-inner-width) * -1);
+  padding: var(--rgu-space-1) var(--rgu-space-3);
+  background: var(--rgu-color-bg-alt);
+  color: var(--rgu-color-text-muted);
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: inherit;
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+  cursor: pointer;
+}
+
+.rgu-tabs__tab[aria-selected='true'] {
+  position: relative;
+  background: var(--rgu-color-bg);
+  color: var(--rgu-color-text);
+  border-bottom-color: var(--rgu-color-bg);
+}
+
+.rgu-tabs__tab:hover:not(:disabled):not([aria-selected='true']) {
+  color: var(--rgu-color-text);
+}
+
+.rgu-tabs__tab:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}
+
+.rgu-tabs__tab:disabled {
+  background: var(--rgu-color-disabled-bg);
+  color: var(--rgu-color-disabled-text);
+  cursor: not-allowed;
+}
+
+.rgu-tabs__panel {
+  box-sizing: border-box;
+  padding: var(--rgu-space-3);
+  background: var(--rgu-color-bg);
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+}

@@ -1,0 +1,111 @@
+.rgu-thought-chain {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+}
+
+.rgu-thought-chain__item {
+  --rgu-thought-tone: var(--rgu-color-text-muted);
+  margin-left: var(--rgu-space-1);
+  padding-bottom: var(--rgu-space-2);
+  padding-left: var(--rgu-space-3);
+  /* Vertical line connecting steps (thickness derived from the border token) */
+  border-left: var(--rgu-border-width) solid var(--rgu-border-color);
+}
+
+.rgu-thought-chain__item:last-child {
+  padding-bottom: 0;
+  border-left-color: transparent;
+}
+
+.rgu-thought-chain__item[data-status='running'] {
+  --rgu-thought-tone: var(--rgu-color-accent);
+}
+
+.rgu-thought-chain__item[data-status='success'] {
+  --rgu-thought-tone: var(--rgu-color-success);
+}
+
+.rgu-thought-chain__item[data-status='error'] {
+  --rgu-thought-tone: var(--rgu-color-danger);
+}
+
+.rgu-thought-chain__head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--rgu-space-2);
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 0 var(--rgu-space-1);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  border: 0;
+}
+
+button.rgu-thought-chain__head {
+  cursor: pointer;
+}
+
+button.rgu-thought-chain__head:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}
+
+/* The state is also shown with a symbol and text (not relying on color alone). The symbol uses the theme's symbol token */
+.rgu-thought-chain__marker {
+  flex: none;
+  color: var(--rgu-thought-tone);
+}
+
+.rgu-thought-chain__marker::before {
+  content: '・';
+}
+
+.rgu-thought-chain__item[data-status='running'] .rgu-thought-chain__marker::before {
+  content: var(--rgu-cursor-content);
+}
+
+.rgu-thought-chain__item[data-status='success'] .rgu-thought-chain__marker::before {
+  content: var(--rgu-check-mark-content);
+}
+
+.rgu-thought-chain__item[data-status='error'] .rgu-thought-chain__marker::before {
+  content: '×';
+}
+
+.rgu-thought-chain__title {
+  flex: none;
+}
+
+.rgu-thought-chain__description {
+  flex: 1;
+  color: var(--rgu-color-text-muted);
+}
+
+.rgu-thought-chain__status {
+  flex: none;
+  margin-left: auto;
+  color: var(--rgu-thought-tone);
+}
+
+.rgu-thought-chain__content {
+  margin: var(--rgu-space-1) 0 0;
+  padding: var(--rgu-space-2) var(--rgu-space-3);
+  background: var(--rgu-color-bg-alt);
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-inner-color);
+  border-radius: var(--rgu-radius);
+}
+
+.rgu-thought-chain__content[hidden] {
+  display: none;
+}

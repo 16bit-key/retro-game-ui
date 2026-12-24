@@ -1,0 +1,66 @@
+.rgu-violin-chart {
+  /* Two rows: "figure" and "heading". The axis spans only the figure row, and each group shares the same row lines via subgrid */
+  display: grid;
+  grid-template-rows: auto auto;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  column-gap: var(--rgu-space-2);
+  row-gap: var(--rgu-space-1);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+}
+
+.rgu-violin-chart--axis {
+  grid-template-columns: auto;
+}
+
+.rgu-violin-chart__axis {
+  display: flex;
+  grid-row: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--rgu-color-text-muted);
+  text-align: right;
+}
+
+.rgu-violin-chart__item {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  justify-items: center;
+  min-width: 0;
+}
+
+.rgu-violin-chart__plot {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: calc(var(--rgu-space-3) * 12);
+  border-bottom: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+}
+
+.rgu-violin-chart__shape {
+  fill: var(--rgu-gauge-fill);
+  stroke: var(--rgu-border-color);
+  stroke-width: var(--rgu-border-inner-width);
+  vector-effect: non-scaling-stroke;
+}
+
+.rgu-violin-chart__range {
+  stroke: var(--rgu-border-color);
+  stroke-width: var(--rgu-border-width);
+  vector-effect: non-scaling-stroke;
+}
+
+.rgu-violin-chart__median {
+  stroke: var(--rgu-color-text);
+  stroke-width: var(--rgu-border-width);
+  vector-effect: non-scaling-stroke;
+}
+
+.rgu-violin-chart__label {
+  text-align: center;
+}

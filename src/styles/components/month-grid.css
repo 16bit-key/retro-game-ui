@@ -1,0 +1,139 @@
+.rgu-month-grid {
+  display: inline-block;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: var(--rgu-space-2);
+  background: var(--rgu-color-bg);
+  color: var(--rgu-color-text);
+  border: var(--rgu-border-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+}
+
+.rgu-month-grid__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--rgu-space-2);
+  margin-bottom: var(--rgu-space-2);
+}
+
+.rgu-month-grid__title {
+  flex: 1;
+  text-align: center;
+}
+
+.rgu-month-grid__nav {
+  box-sizing: border-box;
+  padding: var(--rgu-space-1) var(--rgu-space-2);
+  background: var(--rgu-color-bg);
+  color: var(--rgu-color-text);
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+  cursor: pointer;
+}
+
+.rgu-month-grid__nav:hover:not(:disabled) {
+  background: var(--rgu-color-bg-alt);
+}
+
+.rgu-month-grid__row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.rgu-month-grid__weekday {
+  box-sizing: border-box;
+  padding: var(--rgu-space-1);
+  text-align: center;
+  background: var(--rgu-color-bg-alt);
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  margin: 0 0 0 calc(var(--rgu-border-inner-width) * -1);
+}
+
+.rgu-month-grid__cell-wrap {
+  display: flex;
+  margin: calc(var(--rgu-border-inner-width) * -1) 0 0 calc(var(--rgu-border-inner-width) * -1);
+}
+
+/* Borders of adjacent cells overlap to look like a single line. The selected state is shown with the border and background color (accent). */
+.rgu-month-grid__cell {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--rgu-space-1);
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--rgu-space-1);
+  background: var(--rgu-color-bg);
+  color: var(--rgu-color-text);
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: inherit;
+  text-align: left;
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.rgu-month-grid__cell[data-outside] {
+  background: var(--rgu-color-bg-alt);
+  color: var(--rgu-color-disabled-text);
+}
+
+.rgu-month-grid__cell:hover:not(:disabled):not([aria-disabled='true']):not([aria-current='date']) {
+  background: var(--rgu-color-bg-alt);
+}
+
+.rgu-month-grid__cell[aria-current='date'] {
+  z-index: 1;
+  background: var(--rgu-color-accent);
+  color: var(--rgu-color-accent-text);
+  border-color: var(--rgu-color-accent);
+}
+
+.rgu-month-grid__cell:focus-visible,
+.rgu-month-grid__nav:focus-visible {
+  z-index: 2;
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}
+
+.rgu-month-grid__count {
+  padding: 0 var(--rgu-space-1);
+  background: var(--rgu-color-accent);
+  color: var(--rgu-color-accent-text);
+  border: var(--rgu-border-inner-width) solid var(--rgu-color-accent-text);
+  border-radius: var(--rgu-radius);
+}
+
+.rgu-month-grid__cell[aria-current='date'] .rgu-month-grid__count {
+  background: var(--rgu-color-accent-text);
+  color: var(--rgu-color-accent);
+  border-color: var(--rgu-color-accent);
+}
+
+.rgu-month-grid__label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rgu-month-grid__cell:disabled,
+.rgu-month-grid__cell[aria-disabled='true'],
+.rgu-month-grid__nav:disabled {
+  background: var(--rgu-color-disabled-bg);
+  color: var(--rgu-color-disabled-text);
+  border-color: var(--rgu-color-disabled-text);
+  cursor: not-allowed;
+}

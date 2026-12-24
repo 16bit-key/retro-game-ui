@@ -1,0 +1,79 @@
+/* Hierarchical list. Row style matches TreeSelect (cursor symbol, open/close indicator, selection mark) */
+.rgu-treeview,
+.rgu-treeview__group {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rgu-treeview {
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+}
+
+.rgu-treeview__item {
+  outline: none;
+}
+
+.rgu-treeview__row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--rgu-space-1);
+  padding: var(--rgu-space-1) var(--rgu-space-3) var(--rgu-space-1)
+    calc(var(--rgu-space-3) + var(--rgu-space-2) + var(--rgu-treeview-level, 0) * var(--rgu-space-3));
+  cursor: pointer;
+}
+
+/* The cursor symbol sits at the left edge of the focused row */
+.rgu-treeview__row::before {
+  content: var(--rgu-cursor-content);
+  position: absolute;
+  left: var(--rgu-space-1);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--rgu-cursor-color);
+  visibility: hidden;
+}
+
+.rgu-treeview__item:focus-visible > .rgu-treeview__row {
+  background: var(--rgu-color-bg-alt);
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: calc(var(--rgu-border-inner-width) * -1);
+}
+
+.rgu-treeview__item:focus-visible > .rgu-treeview__row::before {
+  visibility: visible;
+}
+
+.rgu-treeview__item[aria-selected='true'] > .rgu-treeview__row {
+  color: var(--rgu-color-accent);
+}
+
+.rgu-treeview__item[aria-disabled='true'] > .rgu-treeview__row {
+  color: var(--rgu-color-disabled-text);
+  cursor: not-allowed;
+}
+
+/* Open/close indicator. A closed branch points right and an open one points down. A leaf only reserves the width */
+.rgu-treeview__toggle {
+  flex: none;
+  min-width: var(--rgu-space-3);
+  color: var(--rgu-color-text-muted);
+}
+
+.rgu-treeview__item[aria-expanded] > .rgu-treeview__row > .rgu-treeview__toggle::before {
+  content: var(--rgu-cursor-content);
+}
+
+.rgu-treeview__item[aria-expanded='true'] > .rgu-treeview__row > .rgu-treeview__toggle::before {
+  content: var(--rgu-dialog-next-content);
+}
+
+.rgu-treeview__item[aria-selected='true'] > .rgu-treeview__row > .rgu-treeview__text::after {
+  content: var(--rgu-check-mark-content);
+  margin-left: var(--rgu-space-2);
+}

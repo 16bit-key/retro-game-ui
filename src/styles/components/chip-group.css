@@ -1,0 +1,6 @@
+/* Load order: @after chip.css (load after it to keep the priority of rules that may overlap on the same element) */
+.rgu-chipgroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rgu-space-2);
+}

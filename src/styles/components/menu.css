@@ -1,0 +1,68 @@
+/*
+ * Items are laid out in a grid (by default 1 column, which looks the same as the previous vertical list).
+ * If the consumer sets grid-template-columns, it becomes a selection grid. The gap between items and each item's border are decided by theme tokens.
+ */
+.rgu-menu {
+  display: grid;
+  gap: var(--rgu-menu-item-gap, 0);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+}
+
+.rgu-menu:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}
+
+.rgu-menu__item {
+  position: relative;
+  box-sizing: border-box;
+  padding: var(--rgu-space-1) var(--rgu-space-3) var(--rgu-space-1) calc(var(--rgu-space-3) + var(--rgu-space-2));
+  border: var(--rgu-menu-item-border-width, 0) solid var(--rgu-menu-item-border-color, transparent);
+  cursor: pointer;
+}
+
+/* Cursor-like presentation: show a symbol character on the left (same mechanism as Button) */
+.rgu-menu__item::before {
+  content: var(--rgu-cursor-content);
+  position: absolute;
+  left: var(--rgu-space-1);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--rgu-cursor-color);
+  visibility: hidden;
+}
+
+.rgu-menu__item[aria-selected='true'] {
+  background: var(--rgu-color-bg-alt);
+  border-color: var(--rgu-menu-item-selected-border-color, transparent);
+}
+
+.rgu-menu__item[aria-selected='true']::before,
+.rgu-menu__item:hover:not([aria-disabled='true'])::before {
+  visibility: visible;
+}
+
+.rgu-menu__item:hover:not([aria-disabled='true']) {
+  background: var(--rgu-color-bg-alt);
+}
+
+.rgu-menu__item[aria-disabled='true'] {
+  color: var(--rgu-color-disabled-text);
+  cursor: not-allowed;
+}
+
+.rgu-menu__item[aria-disabled='true'][aria-selected='true']::before {
+  visibility: hidden;
+}
+
+/* Disabled + selected also returns the border to the normal item border color (same treatment as hiding the cursor symbol) */
+.rgu-menu__item[aria-disabled='true'][aria-selected='true'] {
+  border-color: var(--rgu-menu-item-border-color, transparent);
+}

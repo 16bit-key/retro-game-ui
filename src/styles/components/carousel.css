@@ -1,0 +1,82 @@
+.rgu-carousel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rgu-space-2);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+}
+
+.rgu-carousel__stage {
+  box-sizing: border-box;
+  padding: var(--rgu-space-3);
+  background: var(--rgu-color-bg);
+  background-image: var(--rgu-surface-image);
+  border: var(--rgu-border-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+  box-shadow:
+    inset 0 0 0 var(--rgu-border-inner-gap) var(--rgu-color-bg),
+    inset 0 0 0 calc(var(--rgu-border-inner-gap) + var(--rgu-border-inner-width)) var(--rgu-border-inner-color),
+    var(--rgu-shadow);
+}
+
+.rgu-carousel__slide[hidden] {
+  display: none;
+}
+
+.rgu-carousel__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--rgu-space-3);
+}
+
+.rgu-carousel__prev,
+.rgu-carousel__next,
+.rgu-carousel__dot {
+  margin: 0;
+  padding: var(--rgu-space-1);
+  background: transparent;
+  color: var(--rgu-color-accent);
+  font: inherit;
+  line-height: 1;
+  border: 0;
+  cursor: pointer;
+}
+
+/* The previous/next symbols are triangles (drawn as characters) */
+.rgu-carousel__prev::before {
+  content: '\25C0';
+}
+
+.rgu-carousel__next::before {
+  content: '\25B6';
+}
+
+.rgu-carousel__prev:disabled,
+.rgu-carousel__next:disabled {
+  color: var(--rgu-color-disabled-text);
+  cursor: not-allowed;
+}
+
+.rgu-carousel__dots {
+  display: flex;
+  gap: var(--rgu-space-1);
+}
+
+.rgu-carousel__dot::before {
+  content: var(--rgu-carousel-dot-off-content);
+}
+
+.rgu-carousel__dot[aria-current='true']::before {
+  content: var(--rgu-carousel-dot-on-content);
+}
+
+.rgu-carousel__prev:focus-visible,
+.rgu-carousel__next:focus-visible,
+.rgu-carousel__dot:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}

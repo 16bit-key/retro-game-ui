@@ -1,0 +1,9 @@
+/* Load order: @after textarea.css (load after it to keep the priority of rules that may overlap on the same element) */
+/* The input field style is shared with Input / Textarea (input.css, textarea.css) and the suggestion list with combo-core.css. This file only handles alignment. */
+.rgu-mentions {
+  position: relative;
+}
+
+.rgu-mentions__field {
+  width: 100%;
+}

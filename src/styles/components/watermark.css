@@ -1,0 +1,28 @@
+/* The text layer overlays the content but lets interaction through. The angle and spacing are taken from --rgu-watermark-angle / --rgu-watermark-gap. */
+.rgu-watermark {
+  --rgu-watermark-gap: var(--rgu-space-3);
+  position: relative;
+  overflow: hidden;
+}
+
+.rgu-watermark__layer {
+  position: absolute;
+  inset: -50%;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: var(--rgu-watermark-gap);
+  transform: rotate(var(--rgu-watermark-angle));
+  color: var(--rgu-color-text-muted);
+  opacity: 0.18;
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  pointer-events: none;
+  user-select: none;
+}
+
+.rgu-watermark__text {
+  white-space: nowrap;
+}

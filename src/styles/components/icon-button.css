@@ -1,0 +1,22 @@
+/* Small button with a single symbol character. Shares the Button style, hides the cursor symbol and makes the spacing symmetric. */
+.rgu-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--rgu-space-1) var(--rgu-space-2);
+}
+
+.rgu-icon-button::before {
+  content: none;
+}
+
+.rgu-icon-button__icon {
+  display: inline-block;
+  min-width: var(--rgu-font-size);
+  text-align: center;
+}
+
+/* Close-only: changes to the state color (danger) on hover. */
+.rgu-close-button:hover:not(:disabled) {
+  color: var(--rgu-color-danger);
+}

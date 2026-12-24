@@ -1,0 +1,82 @@
+.rgu-timepicker {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--rgu-space-1);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+}
+
+.rgu-timepicker__columns {
+  display: flex;
+  gap: var(--rgu-space-2);
+}
+
+/* Column. Shows 5 rows and the rest scrolls */
+.rgu-timepicker__column {
+  box-sizing: border-box;
+  height: calc(var(--rgu-space-3) * 7);
+  margin: 0;
+  padding: var(--rgu-space-1);
+  overflow-y: auto;
+  list-style: none;
+  background: var(--rgu-color-popup-bg);
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+}
+
+.rgu-timepicker__option {
+  position: relative;
+  box-sizing: border-box;
+  padding: var(--rgu-space-1) var(--rgu-space-3) var(--rgu-space-1) calc(var(--rgu-space-3) + var(--rgu-space-2));
+  text-align: right;
+  cursor: pointer;
+}
+
+/* Cursor-like presentation: show a symbol character to the left of the selected item (same mechanism as Menu) */
+.rgu-timepicker__option::before {
+  content: var(--rgu-cursor-content);
+  position: absolute;
+  left: var(--rgu-space-1);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--rgu-cursor-color);
+  visibility: hidden;
+}
+
+.rgu-timepicker__option[aria-selected='true'] {
+  background: var(--rgu-color-bg-alt);
+}
+
+.rgu-timepicker__option[aria-selected='true']::before {
+  visibility: visible;
+}
+
+.rgu-timepicker__option:hover:not([aria-disabled='true']) {
+  background: var(--rgu-color-bg-alt);
+}
+
+.rgu-timepicker__option:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: calc(var(--rgu-border-inner-gap) * -1);
+}
+
+.rgu-timepicker[data-disabled='true'] .rgu-timepicker__label {
+  color: var(--rgu-color-disabled-text);
+}
+
+.rgu-timepicker[data-disabled='true'] .rgu-timepicker__column {
+  background: var(--rgu-color-disabled-bg);
+  color: var(--rgu-color-disabled-text);
+  border-color: var(--rgu-color-disabled-text);
+}
+
+.rgu-timepicker__option[aria-disabled='true'] {
+  cursor: not-allowed;
+}
+
+.rgu-timepicker__option[aria-disabled='true'][aria-selected='true']::before {
+  visibility: hidden;
+}

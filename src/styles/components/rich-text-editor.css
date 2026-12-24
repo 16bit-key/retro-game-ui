@@ -1,0 +1,112 @@
+/* The label and error styles are shared with Input (input.css). This file specifies how the toolbar and editing area are combined into one frame. */
+.rgu-rte__box {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  /* Clip on the border side so the corners of the toolbar (__toolbar) band do not stick out past the border's rounded corners */
+  overflow: hidden;
+  background: var(--rgu-color-bg);
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+}
+
+.rgu-rte__box:focus-within {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}
+
+.rgu-rte__box[aria-invalid='true'] {
+  border-color: var(--rgu-color-danger);
+}
+
+.rgu-rte__box[data-disabled] {
+  background: var(--rgu-color-disabled-bg);
+  color: var(--rgu-color-disabled-text);
+  border-color: var(--rgu-color-disabled-text);
+}
+
+.rgu-rte__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rgu-space-1);
+  padding: var(--rgu-space-1);
+  background: var(--rgu-color-bg-alt);
+  border-bottom: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+}
+
+.rgu-rte__tool {
+  box-sizing: border-box;
+  min-width: calc(var(--rgu-space-3) * 2);
+  padding: 0 var(--rgu-space-2);
+  background: var(--rgu-color-bg);
+  color: var(--rgu-color-text);
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: inherit;
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+  cursor: pointer;
+}
+
+.rgu-rte__tool:hover:not(:disabled):not([aria-pressed='true']) {
+  background: var(--rgu-color-bg-alt);
+}
+
+.rgu-rte__tool[aria-pressed='true'] {
+  background: var(--rgu-color-accent);
+  color: var(--rgu-color-accent-text);
+  border-color: var(--rgu-color-accent);
+}
+
+.rgu-rte__tool:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}
+
+.rgu-rte__tool:disabled {
+  background: var(--rgu-color-disabled-bg);
+  color: var(--rgu-color-disabled-text);
+  border-color: var(--rgu-color-disabled-text);
+  cursor: not-allowed;
+}
+
+.rgu-rte__editor {
+  min-height: calc(var(--rgu-space-3) * 8);
+  padding: var(--rgu-space-2);
+  outline: none;
+  overflow-wrap: anywhere;
+}
+
+.rgu-rte__editor[aria-disabled='true'] {
+  cursor: not-allowed;
+}
+
+.rgu-rte__editor:empty::before {
+  content: attr(data-placeholder);
+  color: var(--rgu-color-text-muted);
+}
+
+.rgu-rte__editor h3 {
+  margin: 0 0 var(--rgu-space-1);
+  font-size: inherit;
+  font-weight: inherit;
+  border-bottom: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+}
+
+.rgu-rte__editor blockquote {
+  margin: 0 0 var(--rgu-space-1);
+  padding-left: var(--rgu-space-2);
+  color: var(--rgu-color-text-muted);
+  border-left: var(--rgu-border-width) solid var(--rgu-border-color);
+}
+
+.rgu-rte__editor p {
+  margin: 0 0 var(--rgu-space-1);
+}
+
+.rgu-rte__editor ul,
+.rgu-rte__editor ol {
+  margin: 0 0 var(--rgu-space-1);
+  padding-left: calc(var(--rgu-space-3) * 2);
+}

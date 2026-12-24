@@ -1,0 +1,75 @@
+/* Face. The shape follows the theme's corners and the rim is an inner border. Dimensions are multiples of the spacing token. */
+.rgu-avatar {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  box-sizing: border-box;
+  width: calc(var(--rgu-space-3) * 2 + var(--rgu-space-2));
+  height: calc(var(--rgu-space-3) * 2 + var(--rgu-space-2));
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  vertical-align: middle;
+}
+
+.rgu-avatar--sm {
+  width: calc(var(--rgu-space-3) + var(--rgu-space-2));
+  height: calc(var(--rgu-space-3) + var(--rgu-space-2));
+}
+
+.rgu-avatar--lg {
+  width: calc(var(--rgu-space-3) * 4);
+  height: calc(var(--rgu-space-3) * 4);
+}
+
+.rgu-avatar__image,
+.rgu-avatar__text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-inner-color);
+  border-radius: var(--rgu-radius);
+}
+
+.rgu-avatar__image {
+  object-fit: cover;
+  background: var(--rgu-color-bg-alt);
+}
+
+.rgu-avatar__text {
+  background: var(--rgu-color-bg-alt);
+  color: var(--rgu-color-text);
+}
+
+/* Status dot: overlaid at the bottom right. Separated from the face by an outline in the background color. */
+.rgu-avatar__status {
+  position: absolute;
+  right: calc(var(--rgu-space-1) * -1);
+  bottom: calc(var(--rgu-space-1) * -1);
+  box-sizing: border-box;
+  width: var(--rgu-space-3);
+  height: var(--rgu-space-3);
+  border: var(--rgu-border-inner-width) solid var(--rgu-color-bg);
+  border-radius: var(--rgu-radius);
+}
+
+.rgu-avatar__status--normal {
+  background: var(--rgu-color-text-muted);
+}
+
+.rgu-avatar__status--success {
+  background: var(--rgu-color-success);
+}
+
+.rgu-avatar__status--warning {
+  background: var(--rgu-color-warning);
+}
+
+.rgu-avatar__status--danger {
+  background: var(--rgu-color-danger);
+}

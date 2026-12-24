@@ -1,0 +1,158 @@
+.rgu-donut {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rgu-space-4);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+}
+
+.rgu-donut__figure {
+  position: relative;
+  flex: none;
+  width: var(--rgu-donut-size);
+  height: var(--rgu-donut-size);
+}
+
+.rgu-donut__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.rgu-donut__track {
+  stroke: var(--rgu-donut-track);
+}
+
+.rgu-donut__segment {
+  stroke: var(--rgu-donut-segment-1);
+}
+
+.rgu-donut__segment--2 {
+  stroke: var(--rgu-donut-segment-2);
+}
+
+.rgu-donut__segment--3 {
+  stroke: var(--rgu-donut-segment-3);
+}
+
+.rgu-donut__segment--4 {
+  stroke: var(--rgu-donut-segment-4);
+}
+
+.rgu-donut__segment--5 {
+  stroke: var(--rgu-donut-segment-5);
+}
+
+.rgu-donut__segment--6 {
+  stroke: var(--rgu-donut-segment-6);
+}
+
+.rgu-donut__segment--dimmed {
+  opacity: var(--rgu-donut-dim-opacity);
+}
+
+.rgu-donut--disabled .rgu-donut__segment {
+  stroke: var(--rgu-color-disabled-text);
+}
+
+.rgu-donut__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.rgu-donut__legend {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rgu-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rgu-donut__legend-button {
+  display: flex;
+  align-items: center;
+  gap: var(--rgu-space-2);
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--rgu-space-1) var(--rgu-space-2);
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: inherit;
+  text-align: left;
+  border: var(--rgu-border-inner-width) solid transparent;
+  border-radius: var(--rgu-radius);
+  cursor: pointer;
+}
+
+.rgu-donut__legend-button:hover:not(:disabled) {
+  background: var(--rgu-color-bg-alt);
+}
+
+/* The focused item is shown with the border's accent color. */
+.rgu-donut__legend-button[aria-pressed='true'] {
+  border-color: var(--rgu-color-accent);
+}
+
+.rgu-donut__legend-button:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}
+
+.rgu-donut__legend-button:disabled {
+  color: var(--rgu-color-disabled-text);
+  cursor: not-allowed;
+}
+
+.rgu-donut__swatch {
+  flex: none;
+  box-sizing: border-box;
+  width: var(--rgu-space-3);
+  height: var(--rgu-space-3);
+  background: var(--rgu-donut-segment-1);
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+}
+
+.rgu-donut__swatch--2 {
+  background: var(--rgu-donut-segment-2);
+}
+
+.rgu-donut__swatch--3 {
+  background: var(--rgu-donut-segment-3);
+}
+
+.rgu-donut__swatch--4 {
+  background: var(--rgu-donut-segment-4);
+}
+
+.rgu-donut__swatch--5 {
+  background: var(--rgu-donut-segment-5);
+}
+
+.rgu-donut__swatch--6 {
+  background: var(--rgu-donut-segment-6);
+}
+
+.rgu-donut--disabled .rgu-donut__swatch {
+  background: var(--rgu-color-disabled-bg);
+}
+
+.rgu-donut__legend-label {
+  flex: 1;
+}
+
+.rgu-donut__legend-value {
+  flex: none;
+  color: var(--rgu-color-text-muted);
+}

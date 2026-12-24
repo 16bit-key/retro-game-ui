@@ -1,0 +1,92 @@
+/* Load order: @after slider.css (load after it to keep the priority of rules that may overlap on the same element) */
+.rgu-audio-player {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rgu-space-2);
+  box-sizing: border-box;
+  padding: var(--rgu-space-2) var(--rgu-space-3);
+  background: var(--rgu-color-bg);
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+}
+
+.rgu-audio-player__head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--rgu-space-2);
+}
+
+.rgu-audio-player__indicator {
+  color: var(--rgu-color-accent);
+}
+
+/* Symbol shown while playing. The symbol reuses the cursor token. */
+.rgu-audio-player__indicator::before {
+  content: var(--rgu-cursor-content);
+  margin-right: var(--rgu-space-1);
+}
+
+.rgu-audio-player__times {
+  display: flex;
+  justify-content: space-between;
+  color: var(--rgu-color-text-muted);
+}
+
+.rgu-audio-player__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--rgu-space-2);
+}
+
+.rgu-audio-player__button {
+  box-sizing: border-box;
+  padding: var(--rgu-space-1) var(--rgu-space-3);
+  background: var(--rgu-color-bg);
+  color: var(--rgu-color-text);
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: inherit;
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+  cursor: pointer;
+}
+
+.rgu-audio-player__button:hover:not(:disabled) {
+  background: var(--rgu-color-bg-alt);
+}
+
+.rgu-audio-player__button:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}
+
+.rgu-audio-player__button:active:not(:disabled) {
+  background: var(--rgu-color-accent);
+  color: var(--rgu-color-accent-text);
+}
+
+.rgu-audio-player__button[aria-pressed='true'] {
+  background: var(--rgu-color-accent);
+  color: var(--rgu-color-accent-text);
+}
+
+.rgu-audio-player__button:disabled {
+  background: var(--rgu-color-disabled-bg);
+  color: var(--rgu-color-disabled-text);
+  border-color: var(--rgu-color-disabled-text);
+  cursor: not-allowed;
+}
+
+.rgu-audio-player[data-disabled='true'] .rgu-audio-player__title,
+.rgu-audio-player[data-disabled='true'] .rgu-audio-player__time,
+.rgu-audio-player[data-disabled='true'] .rgu-audio-player__indicator {
+  color: var(--rgu-color-disabled-text);
+}

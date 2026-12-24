@@ -1,0 +1,68 @@
+/* Navigation link row. The current location is shown with the same cursor symbol and background color as Menu. Child items are indented by one level. */
+.rgu-navlink__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--rgu-space-2);
+  box-sizing: border-box;
+  padding: var(--rgu-space-1) var(--rgu-space-3) var(--rgu-space-1) calc(var(--rgu-space-3) + var(--rgu-space-2));
+  color: var(--rgu-color-text);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.rgu-navlink__link::before {
+  content: var(--rgu-cursor-content);
+  position: absolute;
+  left: var(--rgu-space-1);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--rgu-cursor-color);
+  visibility: hidden;
+}
+
+.rgu-navlink__link:hover:not([aria-disabled='true']) {
+  background: var(--rgu-color-bg-alt);
+}
+
+.rgu-navlink__link:hover:not([aria-disabled='true'])::before,
+.rgu-navlink__link[aria-current]::before {
+  visibility: visible;
+}
+
+.rgu-navlink__link[aria-current] {
+  background: var(--rgu-color-bg-alt);
+}
+
+.rgu-navlink__link:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: calc(var(--rgu-border-inner-gap) * -1);
+}
+
+.rgu-navlink__prepend,
+.rgu-navlink__append {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+}
+
+.rgu-navlink__append {
+  margin-left: auto;
+}
+
+.rgu-navlink__children {
+  padding-left: var(--rgu-space-3);
+}
+
+.rgu-navlink__link[aria-disabled='true'] {
+  color: var(--rgu-color-disabled-text);
+  cursor: not-allowed;
+}
+
+.rgu-navlink__link[aria-disabled='true']::before {
+  visibility: hidden;
+}

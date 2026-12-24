@@ -1,0 +1,32 @@
+.rgu-dialog {
+  position: relative;
+  box-sizing: border-box;
+  padding: var(--rgu-space-2) var(--rgu-space-3);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+  white-space: pre-wrap;
+  cursor: pointer;
+}
+
+.rgu-dialog:focus-visible {
+  outline: var(--rgu-border-inner-width) solid var(--rgu-color-accent);
+  outline-offset: var(--rgu-border-inner-gap);
+}
+
+/* Advance indicator: blinks after completion (the symbol and period are swappable via tokens) */
+.rgu-dialog__next::before {
+  content: var(--rgu-dialog-next-content);
+  display: inline-block;
+  margin-left: var(--rgu-space-1);
+  color: var(--rgu-cursor-color);
+  animation: rgu-dialog-blink var(--rgu-dialog-next-blink-duration) step-end infinite;
+}
+
+@keyframes rgu-dialog-blink {
+  50% {
+    opacity: 0;
+  }
+}

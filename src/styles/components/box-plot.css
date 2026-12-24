@@ -1,0 +1,80 @@
+.rgu-box-plot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rgu-space-2);
+  font-family: var(--rgu-font-family);
+  font-size: var(--rgu-font-size);
+  line-height: var(--rgu-line-height);
+  font-weight: var(--rgu-font-weight);
+  color: var(--rgu-color-text);
+}
+
+.rgu-box-plot__row {
+  display: flex;
+  align-items: center;
+  gap: var(--rgu-space-2);
+}
+
+.rgu-box-plot__label {
+  flex: none;
+  min-width: calc(var(--rgu-space-3) * 8);
+}
+
+.rgu-box-plot__plot {
+  position: relative;
+  flex: 1;
+  box-sizing: border-box;
+  height: calc(var(--rgu-space-3) * 2);
+  margin: 0 var(--rgu-space-2);
+}
+
+.rgu-box-plot__whisker {
+  position: absolute;
+  top: 50%;
+  height: 0;
+  border-top: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+}
+
+.rgu-box-plot__cap {
+  position: absolute;
+  top: 25%;
+  bottom: 25%;
+  width: 0;
+  border-left: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+}
+
+.rgu-box-plot__box {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  box-sizing: border-box;
+  background: var(--rgu-gauge-fill);
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+}
+
+.rgu-box-plot__median {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-left: var(--rgu-border-width) solid var(--rgu-color-text);
+}
+
+.rgu-box-plot__outlier {
+  position: absolute;
+  top: 50%;
+  box-sizing: border-box;
+  width: var(--rgu-space-2);
+  height: var(--rgu-space-2);
+  transform: translate(-50%, -50%);
+  background: var(--rgu-color-danger);
+  border: var(--rgu-border-inner-width) solid var(--rgu-border-color);
+  border-radius: var(--rgu-radius);
+}
+
+.rgu-box-plot__axis {
+  display: flex;
+  justify-content: space-between;
+  color: var(--rgu-color-text-muted);
+}
